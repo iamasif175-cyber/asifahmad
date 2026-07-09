@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dr. Asif Ahmad — Synthetic & Organometallic Chemist</title>
+<meta name="description" content="Dr. Asif Ahmad — synthetic and organometallic chemist. Main-group chemistry, small-molecule activation, and mechanochemistry. Research, publications, and CV." />
+<style>
+  :root{
+    --bg:#0b1020;
+    --bg-soft:#111830;
+    --panel:#151d38;
+    --ink:#e8ecf6;
+    --muted:#9aa6c4;
+    --line:#25315a;
+    --accent:#38e1b0;   /* chemistry teal */
+    --accent-2:#7aa2ff; /* electron blue */
+    --accent-3:#ffd166; /* highlight */
+    --max:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent-2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,16,32,.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+  .brand .logo{
+    width:36px;height:36px;border-radius:10px;
+    background:linear-gradient(135deg,#b98cff 0%,#7aa2ff 50%,#38e1b0 100%);
+    display:grid;place-items:center;color:#04121a;font-weight:800;
+    box-shadow:0 4px 14px rgba(122,162,255,.35);
+  }
+  nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+  nav a{color:var(--muted);font-size:14px;font-weight:600}
+  nav a:hover{color:var(--ink);text-decoration:none}
+  .menu-btn{display:none;background:none;border:0;color:var(--ink);font-size:26px;cursor:pointer}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero-bg{position:absolute;inset:0;z-index:0;opacity:.5}
+  .hero-inner{position:relative;z-index:1;padding:84px 0 76px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+  .eyebrow{color:var(--accent);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:13px;margin-bottom:14px}
+  .hero h1{font-size:46px;line-height:1.1;margin:0 0 14px}
+  .hero p.lead{font-size:18px;color:var(--muted);max-width:560px;margin:0 0 26px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;font-size:14px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#04121a;border:0;cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 10px 26px rgba(56,225,176,.3)}
+  .btn.ghost:hover{border-color:var(--accent);box-shadow:0 8px 22px rgba(0,0,0,.3)}
+  .stat{transition:transform .25s ease, border-color .25s ease}
+  .stat:hover{transform:translateY(-3px);border-color:rgba(122,162,255,.5)}
+  .cline{transition:transform .2s ease, border-color .2s ease}
+  .cline:hover{transform:translateY(-2px);border-color:rgba(56,225,176,.5)}
+  .pub{transition:border-color .2s ease, transform .2s ease}
+  .pub:hover{border-color:rgba(122,162,255,.5);transform:translateX(3px)}
+  .avatar{
+    width:156px;height:156px;border-radius:50%;margin:0 auto;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(122,162,255,.45), transparent 62%),
+      linear-gradient(135deg,var(--panel),var(--bg-soft));
+    border:2px solid rgba(255,209,102,.55);
+    box-shadow:0 0 30px rgba(255,209,102,.35), inset 0 0 20px rgba(0,0,0,.3);
+    display:grid;place-items:center;position:relative;
+  }
+  .avatar{position:relative;z-index:3;overflow:hidden}
+  .avatar .photo{width:100%;height:100%;object-fit:cover;object-position:50% 22%;border-radius:50%;display:block}
+  .avatar .init{font-size:40px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .avatar small{position:absolute;bottom:8px;font-size:9px;color:var(--muted);text-align:center;padding:0 6px}
+  .hero-inner > div:last-child{position:relative;display:grid;place-items:center}
+  .avatar{cursor:pointer}
+  .rword{position:absolute;left:50%;top:50%;z-index:6;pointer-events:none;font-weight:700;font-size:12.5px;white-space:nowrap;
+    color:#04121a;background:linear-gradient(135deg,var(--accent),var(--accent-2));padding:5px 11px;border-radius:999px;
+    box-shadow:0 6px 18px rgba(0,0,0,.4);--dx:0px;--dy:-120px;animation:rword 1.8s ease-out forwards}
+  @keyframes rword{
+    0%{transform:translate(-50%,-50%) scale(.5);opacity:0}
+    18%{opacity:1;transform:translate(calc(-50% + var(--dx) * 0.18), calc(-50% + var(--dy) * 0.18)) scale(1)}
+    100%{transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.02);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.rword{animation:none;opacity:0}}
+
+  .bohr{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:380px;height:380px;z-index:1;pointer-events:none;
+    animation:glowpulse 6s ease-in-out infinite;}
+  @keyframes glowpulse{0%,100%{filter:drop-shadow(0 0 8px rgba(122,162,255,.16))}50%{filter:drop-shadow(0 0 22px rgba(56,225,176,.38))}}
+  @media (prefers-reduced-motion:reduce){.bohr{animation:none}}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:72px 0}
+  section:nth-of-type(even){background:var(--bg-soft)}
+  .kicker{color:var(--accent);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:12px;margin-bottom:10px}
+  h2.sec{font-size:32px;margin:0 0 8px;background:linear-gradient(120deg,var(--ink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+  .sub{color:var(--muted);max-width:640px;margin:0 0 34px}
+
+  .grid{display:grid;gap:20px}
+  .cols-2{grid-template-columns:repeat(2,1fr)}
+  .cols-3{grid-template-columns:repeat(3,1fr)}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(56,225,176,.5);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+  .card h3{margin:0 0 8px;font-size:18px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .tag{display:inline-block;background:rgba(56,225,176,.12);color:var(--accent);border:1px solid rgba(56,225,176,.3);padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;margin:4px 6px 0 0}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .stat .n{font-size:30px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat .l{font-size:13px;color:var(--muted);margin-top:2px}
+
+  /* timeline */
+  .timeline{position:relative;margin-top:10px;padding-left:26px}
+  .timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl-item{position:relative;margin-bottom:26px}
+  .tl-item::before{content:"";position:absolute;left:-24px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(56,225,176,.15)}
+  .tl-item h4{margin:0 0 2px;font-size:16px}
+  .tl-item .when{color:var(--accent-2);font-size:13px;font-weight:700}
+  .tl-item p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+  /* publications */
+  .pub{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;display:flex;gap:16px}
+  .pub .num{color:var(--accent);font-weight:800;font-size:14px;min-width:26px}
+  .pub h4{margin:0 0 4px;font-size:15px;line-height:1.4}
+  .pub .meta{color:var(--muted);font-size:13px}
+  .pub .badge{display:inline-block;background:rgba(255,209,102,.12);color:var(--accent-3);border:1px solid rgba(255,209,102,.3);padding:1px 8px;border-radius:6px;font-size:11px;font-weight:700;margin-left:6px}
+  .note{font-size:13px;color:var(--muted);background:rgba(122,162,255,.08);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;margin-top:8px}
+
+  /* general chemistry cards with periodic tiles */
+  .elem{display:flex;gap:14px;align-items:flex-start}
+  .tile{width:64px;height:64px;flex:0 0 64px;border-radius:12px;border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center}
+  .tile .sym{font-size:24px;font-weight:800;color:var(--accent)}
+  .tile .no{font-size:10px;color:var(--muted);align-self:flex-start;margin:4px 0 0 6px;position:absolute}
+  .tile .nm{font-size:9px;color:var(--muted)}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .cline{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .cline .ic{width:38px;height:38px;flex:0 0 38px;border-radius:10px;background:rgba(56,225,176,.12);display:grid;place-items:center;color:var(--accent);font-weight:800}
+  .cline .k{font-size:12px;color:var(--muted)}
+  .cline .v{font-size:14px;font-weight:600;word-break:break-all}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted);font-size:13px}
+
+  /* ---------- organic chemistry folders ---------- */
+  .ocfolders{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+  .ocfolder{cursor:pointer;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--panel);
+    display:flex;gap:14px;align-items:center;transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease}
+  .ocfolder:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+  .ocfolder .sym{width:52px;height:52px;flex:0 0 52px;border-radius:14px;display:grid;place-items:center;
+    font-size:19px;font-weight:800;color:#04121a;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+  .ocfolder:hover .sym{transform:scale(1.06) rotate(-3deg)}
+  .ocfolder .t{font-weight:700;font-size:15px}
+  .ocfolder .s{font-size:12px;color:var(--muted);margin-top:2px}
+  .oc-content{color:var(--muted);font-size:15px;line-height:1.72;max-width:820px;padding-bottom:20px}
+  .oc-content h4{color:var(--ink);font-size:16px;margin:20px 0 6px}
+  .oc-content h4:first-child{margin-top:4px}
+  .oc-content ul{padding-left:20px;margin:6px 0}
+  .oc-content li{margin:5px 0}
+  .oc-content b{color:var(--ink)}
+  .oc-content table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+  .oc-content th,.oc-content td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  .oc-content th{color:var(--ink);background:rgba(122,162,255,.1);font-weight:700}
+  .oc-content td{color:var(--muted)}
+  .oc-content .svgbox{margin:16px 0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto}
+  .nmr-strip{width:100%;max-width:600px;height:auto;display:block;margin:0 0 26px;opacity:.85}
+
+  /* ---------- useful link cards ---------- */
+  .linkcard{display:flex;flex-direction:column;color:inherit;text-decoration:none}
+  .linkcard:hover{text-decoration:none}
+  .linkcard h3{font-size:16px;display:flex;align-items:center;gap:8px}
+  .linkcard p{flex:1}
+  .linkcard .go{margin-top:12px;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.5px}
+  .linkcard:hover .go{color:var(--accent-2)}
+
+  /* ---------- CV view-only pages ---------- */
+  .cv-pages{display:flex;flex-direction:column;gap:18px;margin-top:22px;max-width:820px}
+  .cv-page{position:relative;width:100%;padding-top:141.45%;background-size:cover;background-position:center;
+    border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.35);-webkit-user-select:none;user-select:none}
+  .cv-page::after{content:"";position:absolute;inset:0}  /* transparent guard */
+
+  /* ---------- gallery (folders) ---------- */
+  .gfolders{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+  .gfolder{position:relative;cursor:pointer;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel);
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease}
+  .gfolder:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+  .gfolder .cover{position:relative;padding-top:64%;background-size:cover;background-position:center}
+  .gfolder .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,16,32,0) 40%,rgba(11,16,32,.78))}
+  .gfolder .ficon{position:absolute;top:12px;left:12px;z-index:2;width:46px;height:46px;border-radius:13px;
+    background:linear-gradient(135deg,rgba(20,29,56,.92),rgba(11,16,32,.92));backdrop-filter:blur(4px);
+    border:1px solid rgba(56,225,176,.45);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 18px rgba(0,0,0,.45), 0 0 16px rgba(56,225,176,.18);transition:transform .25s ease}
+  .gfolder:hover .ficon{transform:scale(1.08) rotate(-4deg)}
+  .gfolder .ficon svg{width:27px;height:27px;display:block}
+  .gfolder .meta{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;gap:8px}
+  .gfolder .name{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+  .gfolder .count{color:var(--muted);font-size:12px;font-weight:700;background:rgba(122,162,255,.14);border:1px solid var(--line);padding:2px 9px;border-radius:999px;white-space:nowrap}
+  /* popup panel */
+  .gmodal{position:fixed;inset:0;z-index:215;background:rgba(6,10,22,.9);backdrop-filter:blur(5px);display:none}
+  .gmodal.show{display:block;overflow:auto}
+  .gmodal-panel{max-width:1080px;margin:0 auto;padding:0 22px 50px}
+  .gmodal-head{position:sticky;top:0;display:flex;align-items:center;gap:16px;padding:20px 0 16px;
+    background:linear-gradient(180deg,rgba(6,10,22,.98),rgba(6,10,22,.9) 70%,rgba(6,10,22,0));z-index:2}
+  .gmodal-back{background:var(--panel);border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:14px;
+    padding:9px 16px;border-radius:10px;cursor:pointer;transition:all .2s ease}
+  .gmodal-back:hover{border-color:var(--accent)}
+  .gmodal-title{font-size:22px;font-weight:800}
+  .gmodal-count{color:var(--muted);font-size:13px}
+  .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+  .gcat{grid-column:1/-1;margin:16px 0 0;color:var(--accent);font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+  .gphoto{position:relative;padding-top:100%;border-radius:14px;background-size:cover;background-position:center;
+    border:1px solid var(--line);cursor:zoom-in;overflow:hidden;-webkit-user-select:none;user-select:none;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease}
+  .gphoto:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  .gphoto::after{content:"";position:absolute;inset:0}  /* transparent guard over the image */
+  /* lightbox */
+  .glightbox{position:fixed;inset:0;z-index:230;background:rgba(4,7,16,.93);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;-webkit-user-select:none;user-select:none}
+  .glightbox.show{display:flex}
+  .gl-img{width:86vw;height:82vh;max-width:1080px;background-size:contain;background-repeat:no-repeat;background-position:center}
+  .gl-close,.gl-nav{position:absolute;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;cursor:pointer;border-radius:12px;line-height:1;display:flex;align-items:center;justify-content:center}
+  .gl-close{top:18px;right:18px;width:44px;height:44px;font-size:26px}
+  .gl-nav{top:50%;transform:translateY(-50%);width:48px;height:66px;font-size:32px}
+  .gl-prev{left:16px}.gl-next{right:16px}
+  .gl-close:hover,.gl-nav:hover{background:rgba(255,255,255,.24)}
+  @media (max-width:820px){ .gl-nav{width:40px;height:54px;font-size:26px} }
+
+  /* ---------- reaction click transition ---------- */
+  .rxn-overlay{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+    background:rgba(6,10,22,.74);backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:opacity .25s ease}
+  .rxn-overlay.show{opacity:1;pointer-events:auto}
+  .rxn-card{text-align:center;padding:20px}
+  .rxn-stage{position:relative;width:280px;height:120px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+  .rxn-stage .atom{position:absolute;padding:11px 16px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+    font-weight:800;color:#04121a;font-size:15px;white-space:nowrap;box-shadow:0 0 20px rgba(255,255,255,.3);
+    transition:transform .5s cubic-bezier(.5,0,.25,1), opacity .5s ease}
+  .rxn-stage .product{position:absolute;font-size:30px;font-weight:800;opacity:0;transform:scale(.4);
+    transition:transform .45s cubic-bezier(.2,1.5,.4,1), opacity .4s ease;text-shadow:0 0 22px currentColor;white-space:nowrap}
+  .rxn-stage .burst{position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;
+    box-shadow:0 0 44px 22px rgba(255,255,255,.6);animation:rxnFlash .55s ease-out forwards}
+  @keyframes rxnFlash{0%{transform:scale(.2);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+  .rxn-eq{margin-top:16px;font-size:19px;font-weight:700;color:#e8ecf6;letter-spacing:.3px;opacity:0;transition:opacity .3s ease .2s}
+  .rxn-overlay.show .rxn-eq{opacity:1}
+  .rxn-hint{margin-top:6px;font-size:12px;color:var(--muted)}
+
+  @media (max-width:820px){
+    .hero-inner{grid-template-columns:1fr;text-align:center}
+    .avatar{margin-top:10px}
+    .cta{justify-content:center}
+    .hero p.lead{margin-left:auto;margin-right:auto}
+    .cols-2,.cols-3,.contact-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    nav ul{display:none}
+    .menu-btn{display:block}
+    nav.open ul{display:flex;position:absolute;top:62px;left:0;right:0;flex-direction:column;background:var(--bg-soft);border-bottom:1px solid var(--line);padding:16px 22px;gap:16px}
+    .hero h1{font-size:34px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand">
+      <span class="logo" title="A">
+        <svg viewBox="0 0 40 40" width="30" height="30" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#0a0f1e" stroke-linecap="round" stroke-linejoin="round">
+          <!-- ring -->
+          <circle cx="20" cy="21" r="15.3" stroke-width="2.3"/>
+          <!-- A: left leg, apex, right leg -->
+          <path d="M10.6 30 L18 12.4 L23.4 24" stroke-width="2.9"/>
+          <!-- crossbar -->
+          <path d="M13.9 23.4 H21" stroke-width="2.4"/>
+          <!-- arrow shaft breaking out of the ring, up-right -->
+          <path d="M18 12.4 L35 5.4" stroke-width="2.9"/>
+          <!-- arrowhead -->
+          <path d="M35 5.4 L29.3 4.8 M35 5.4 L32.4 10.4" stroke-width="2.7"/>
+        </svg>
+      </span>
+      Dr. Asif Ahmad
+    </div>
+    <nav id="nav">
+      <button class="menu-btn" aria-label="menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+      <ul>
+        <li><a href="#about" data-rxn="ammonia">About</a></li>
+        <li><a href="#research" data-rxn="hcl">Research</a></li>
+        <li><a href="#publications" data-rxn="water">Publications</a></li>
+        <li><a href="#chemistry" data-rxn="neutral">Chemistry 101</a></li>
+        <li><a href="#ochem" data-rxn="water">Org. Chem</a></li>
+        <li><a href="#nmr" data-rxn="salt">NMR</a></li>
+        <li><a href="#lab" data-rxn="co2">Lab</a></li>
+        <li><a href="#links" data-rxn="hcl">Links</a></li>
+        <li><a href="#gallery" data-rxn="rust">Photos</a></li>
+        <li><a href="#contact" data-rxn="decomp">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" style="padding:0">
+  <svg class="hero-bg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="g1" cx="20%" cy="20%"><stop offset="0%" stop-color="#7aa2ff" stop-opacity=".5"/><stop offset="100%" stop-color="#7aa2ff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="g2" cx="80%" cy="70%"><stop offset="0%" stop-color="#38e1b0" stop-opacity=".45"/><stop offset="100%" stop-color="#38e1b0" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1200" height="600" fill="url(#g1)"/>
+    <rect width="1200" height="600" fill="url(#g2)"/>
+    <!-- hexagonal / molecular motif -->
+    <g stroke="#7aa2ff" stroke-opacity=".35" fill="none" stroke-width="1.4">
+      <polygon points="150,120 200,150 200,210 150,240 100,210 100,150"/>
+      <polygon points="200,210 250,240 250,300 200,330 150,300 150,240"/>
+      <line x1="200" y1="210" x2="150" y2="240"/>
+    </g>
+  </svg>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">Synthetic Organic &amp; Organometallic Chemist</div>
+      <h1>Synthetic organic &amp;<br/>organometallic chemist.</h1>
+      <p class="lead">I'm a postdoctoral researcher in main-group and organometallic chemistry. My work centres on small-molecule (B–H, Si–H, C–H) activation, σ-hole chemistry of heavy main-group elements like tellurium and antimony, and boron-rich metallaborane clusters.</p>
+      <div class="cta">
+        <a class="btn" href="#publications" data-rxn="water">View Publications</a>
+        <a class="btn ghost" href="#nmr" data-rxn="salt">NMR &amp; Lab</a>
+        <a class="btn ghost" href="https://scholar.google.com/citations?user=lv7juRMAAAAJ&hl=en" target="_blank" rel="noopener" data-rxn="salt">Google Scholar</a>
+      </div>
+    </div>
+    <div>
+      <div class="avatar">
+        <img src="profile.jpg" alt="Dr. Asif Ahmad" class="photo" data-try="0"
+             onerror="var s=['profile.jpg','profile.png','profile.jpeg','profile.webp'];var i=(+this.dataset.try)+1;this.dataset.try=i;if(i&lt;s.length){this.src=s[i];}else{this.style.display='none';this.nextElementSibling.style.display='block';this.parentNode.querySelector('.hint').style.display='block';}" />
+        <span class="init" style="display:none">AA</span>
+        <small class="hint" style="display:none">Add a file named profile.jpg</small>
+      </div>
+      <!-- decorative Bohr atom: electron jumps between energy levels, emitting circular light waves -->
+      <svg class="bohr" id="bohr" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <filter id="glowB" x="-120%" y="-120%" width="340%" height="340%">
+            <feGaussianBlur stdDeviation="3" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <radialGradient id="nucG" cx="38%" cy="34%">
+            <stop offset="0%" stop-color="#fff4c2"/><stop offset="45%" stop-color="#ffd166"/>
+            <stop offset="100%" stop-color="#f0803c"/>
+          </radialGradient>
+          <radialGradient id="elG" cx="35%" cy="35%">
+            <stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#7ce6ff"/>
+            <stop offset="100%" stop-color="#2f8fff"/>
+          </radialGradient>
+          <radialGradient id="pTop" cx="50%" cy="38%">
+            <stop offset="0%" stop-color="#38e1b0" stop-opacity=".55"/>
+            <stop offset="70%" stop-color="#38e1b0" stop-opacity=".14"/>
+            <stop offset="100%" stop-color="#38e1b0" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="pBot" cx="50%" cy="62%">
+            <stop offset="0%" stop-color="#b98cff" stop-opacity=".55"/>
+            <stop offset="70%" stop-color="#b98cff" stop-opacity=".14"/>
+            <stop offset="100%" stop-color="#b98cff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect x="0" y="0" width="300" height="300" fill="transparent" pointer-events="all"/>
+        <!-- Schrödinger-style p-orbital cloud, slowly rotating -->
+        <g class="orbital">
+          <animateTransform attributeName="transform" attributeType="XML" type="rotate" from="0 150 150" to="360 150 150" dur="26s" repeatCount="indefinite"/>
+          <ellipse cx="150" cy="92"  rx="30" ry="54" fill="url(#pTop)"/>
+          <ellipse cx="150" cy="208" rx="30" ry="54" fill="url(#pBot)"/>
+        </g>
+        <!-- energy levels (circular waves) -->
+        <g fill="none" stroke-width="1.3">
+          <circle cx="150" cy="150" r="74"  stroke="#7aa2ff" stroke-opacity=".4"/>
+          <circle cx="150" cy="150" r="104" stroke="#38e1b0" stroke-opacity=".34"/>
+          <circle cx="150" cy="150" r="134" stroke="#b98cff" stroke-opacity=".3"/>
+        </g>
+        <g id="ripples"></g>
+        <g id="photons"></g>
+        <circle id="nucleus" cx="150" cy="150" r="10" fill="url(#nucG)" filter="url(#glowB)"/>
+        <circle id="electron" cx="284" cy="150" r="6.5" fill="url(#elG)" filter="url(#glowB)"/>
+      </svg>
+      <script>
+      (function(){
+        var svg=document.getElementById('bohr'); if(!svg) return;
+        if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var NS='http://www.w3.org/2000/svg', cx=150, cy=150;
+        var levels=[74,104,134];
+        var el=document.getElementById('electron');
+        var ripG=document.getElementById('ripples'), phG=document.getElementById('photons');
+        var cur=2, ang=0, curR=levels[2], speed=0.024, baseER=6.5;
+        var st='orbit', stT=0, absorbFrames=22, pending=0, dwell=0, dwellMax=100, gTime=0, ripples=[], photons=[], sparkles=[];
+        // colour of emitted light depends on the transition (both directions emit)
+        var emitColors={'1>0':'#ffd166','2>1':'#ff5d73','2>0':'#b98cff',
+                        '0>1':'#38e1b0','1>2':'#7ce6ff','0>2':'#9d7bff'};
+        function addRing(startR,color,grow,fade,w,op){
+          var c=document.createElementNS(NS,'circle');
+          c.setAttribute('cx',cx); c.setAttribute('cy',cy); c.setAttribute('fill','none');
+          c.setAttribute('stroke',color); c.setAttribute('stroke-width',w);
+          c.setAttribute('filter','url(#glowB)'); ripG.appendChild(c);
+          ripples.push({el:c,r:startR,op:op,grow:grow,fade:fade});
+        }
+        function emit(startR,color,x,y){          // photon + light wave, from the electron's real position
+          addRing(startR,color,1.8,0.012,2.4,0.9);
+          var a=Math.atan2(y-cy,x-cx);
+          var p=document.createElementNS(NS,'circle');
+          p.setAttribute('r','3.8'); p.setAttribute('fill',color); p.setAttribute('filter','url(#glowB)');
+          phG.appendChild(p);
+          photons.push({el:p,x:x,y:y,vx:Math.cos(a)*2.7,vy:Math.sin(a)*2.7,op:1});
+        }
+        function groundFlash(){                    // electron settles into the ground state
+          addRing(levels[0]-6,'#fff0c2',0.7,0.02,4,1);
+          addRing(levels[0]-6,'#ffd166',1.5,0.013,2,0.8);
+          gTime=28;
+        }
+        function absorbRing(toR){                   // incoming energy converges inward when the electron goes out
+          var start=152, grow=(toR-start)/absorbFrames;   // negative: shrinks to the target orbit
+          addRing(start,'#9fe8ff',grow,0.98/absorbFrames,2.2,0.95);
+        }
+        var sparklePal=['#fff3b0','#7ce6ff','#ff9ecf','#b98cff','#38e1b0','#ffd166','#ffffff'];
+        function sparkleBurst(x,y){                  // click the electron -> shimmering multi-colour sparkle
+          addRing(3,'#ffffff',3.2,0.06,3,1);         // quick bright flash
+          for(var k=0;k<18;k++){
+            var a=Math.random()*6.283, sp=1.4+Math.random()*3;
+            var s=document.createElementNS(NS,'circle');
+            var base=1.4+Math.random()*1.9;
+            s.setAttribute('fill',sparklePal[(Math.random()*sparklePal.length)|0]);
+            s.setAttribute('filter','url(#glowB)'); phG.appendChild(s);
+            sparkles.push({el:s,x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,op:1,ph:Math.random()*6.28,base:base});
+          }
+        }
+        function startJump(){
+          var nl; do{nl=Math.floor(Math.random()*3);}while(nl===cur);
+          var x=cx+Math.cos(ang)*curR, y=cy+Math.sin(ang)*curR;
+          emit(curR, emitColors[cur+'>'+nl], x, y);   // every jump (in or out) releases light of that transition's colour
+          cur=nl; speed=0.018+(2-cur)*0.010; st='move';
+          if(cur===0) groundFlash();
+        }
+        function frame(){
+          ang+=speed; curR+=(levels[cur]-curR)*0.2;   // snappier, crisper jump
+          var x=cx+Math.cos(ang)*curR, y=cy+Math.sin(ang)*curR;
+          var er=baseER; if(gTime>0){ er=baseER+(gTime/28)*3.2; gTime--; }  // brighten at ground state
+          el.setAttribute('r',er); el.setAttribute('cx',x); el.setAttribute('cy',y);
+          if(st==='orbit'){                           // steady dwell on a level, then jump
+            if(++dwell>dwellMax){ dwell=0; dwellMax=85+Math.random()*70; startJump(); }
+          } else {                                    // 'move': settle onto the target orbit
+            if(Math.abs(curR-levels[cur])<0.8){ curR=levels[cur]; st='orbit'; }
+          }
+          for(var i=ripples.length-1;i>=0;i--){var rp=ripples[i];rp.r+=rp.grow;rp.op-=rp.fade;
+            rp.el.setAttribute('r',rp.r);rp.el.setAttribute('stroke-opacity',Math.max(0,rp.op));
+            if(rp.op<=0){rp.el.remove();ripples.splice(i,1);}}
+          for(var j=photons.length-1;j>=0;j--){var p=photons[j];p.x+=p.vx;p.y+=p.vy;p.op-=0.018;
+            p.el.setAttribute('cx',p.x);p.el.setAttribute('cy',p.y);p.el.setAttribute('opacity',Math.max(0,p.op));
+            if(p.op<=0){p.el.remove();photons.splice(j,1);}}
+          for(var s=sparkles.length-1;s>=0;s--){var sp=sparkles[s];
+            sp.x+=sp.vx; sp.y+=sp.vy; sp.vx*=0.95; sp.vy*=0.95; sp.op-=0.02; sp.ph+=0.55;
+            var tw=sp.base*(0.5+0.6*Math.abs(Math.sin(sp.ph)));   // twinkle
+            sp.el.setAttribute('cx',sp.x); sp.el.setAttribute('cy',sp.y);
+            sp.el.setAttribute('r',tw); sp.el.setAttribute('opacity',Math.max(0,sp.op));
+            if(sp.op<=0){sp.el.remove();sparkles.splice(s,1);}}
+          requestAnimationFrame(frame);
+        }
+        // click the atom to make the electron sparkle
+        svg.style.pointerEvents='auto'; svg.style.cursor='pointer';
+        svg.addEventListener('click',function(){ sparkleBurst(+el.getAttribute('cx'), +el.getAttribute('cy')); });
+        requestAnimationFrame(frame);
+      })();
+      </script>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="kicker">About</div>
+    <h2 class="sec">Dr. Asif Ahmad</h2>
+    <p class="sub">Synthetic chemist (Ph.D., IIT Madras) with hands-on experience designing and making new molecules and their metal complexes, generating and controlling reactive air- and moisture-sensitive species, and characterising them fully. Currently a postdoctoral researcher at Institut CARMeN, University of Caen Normandy, with Dr. Robin Weiss.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">13</div><div class="l">Peer-reviewed papers</div></div>
+      <div class="stat"><div class="n">8</div><div class="l">First-author</div></div>
+      <div class="stat"><div class="n">6+</div><div class="l">Years research</div></div>
+      <div class="stat"><div class="n">AIR 94</div><div class="l">CSIR-NET (All India)</div></div>
+    </div>
+    <div style="margin-top:26px">
+      <span class="tag">Multistep synthesis</span>
+      <span class="tag">Schlenk line &amp; glovebox</span>
+      <span class="tag">Multinuclear NMR</span>
+      <span class="tag">Single-crystal XRD</span>
+      <span class="tag">HRMS · IR · UV-Vis</span>
+      <span class="tag">DFT</span>
+      <span class="tag">Mechanochemistry</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section id="research">
+  <div class="wrap">
+    <div class="kicker">Research</div>
+    <h2 class="sec">What I work on</h2>
+    <p class="sub">Three connected threads: making reactive main-group compounds, getting them to activate small molecules, and doing it more cleanly through mechanochemistry.</p>
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>σ-Hole chemistry of Te &amp; Sb</h3>
+        <p>Heavy main-group atoms such as tellurium and antimony carry a σ-hole — a region of positive electrostatic potential on the extension of a covalent bond. This makes them strong, directional Lewis-acidic sites for chalcogen and pnictogen bonding. I build dissymmetric diaryltellanes by photoinduced cross-coupling and explore carborane-based antimony σ-hole compounds aimed at Lewis-acid catalysis.</p>
+      </div>
+      <div class="card">
+        <h3>Metallaborane clusters</h3>
+        <p>Metallaboranes are polyhedral cages that fuse transition metals into an electron-deficient boron framework, following the electron-counting rules of cluster chemistry. Using κ²-N,E-chelated ruthenium complexes (E = S, Se), I've assembled boron-rich species including ruthena-octahydrotetraboranes — a route to new metal–boron bonding motifs and reactivity.</p>
+      </div>
+      <div class="card">
+        <h3>Small-molecule activation</h3>
+        <p>Cleaving strong, unreactive B–H, Si–H and C–H bonds under mild conditions is the first step in turning simple feedstocks into useful molecules. The core of my doctoral work used κ²-N,S-chelated ruthenium borate complexes to activate these bonds cooperatively across the metal and its ligand.</p>
+      </div>
+      <div class="card">
+        <h3>Mechanochemistry</h3>
+        <p>Running reactions by grinding solids in a ball mill, rather than in litres of solvent, gives cleaner synthesis and can unlock products that solution chemistry can't reach — a greener path to reactive main-group targets.</p>
+      </div>
+      <div class="card" style="grid-column:1/-1;border-left:3px solid var(--accent)">
+        <span class="tag">σ-Hole Lewis-acid catalysis</span>
+        <h3 style="margin-top:10px">Catalysis with a σ-hole instead of a metal</h3>
+        <p>The electrophilic σ-hole on heavy main-group centres can bind and activate substrates the way a classical metal Lewis acid does — but from a light, tunable, often non-toxic element. This opens metal-free routes to important C–C and C–X bond-forming reactions, including:</p>
+        <p style="margin-top:12px">
+          <span class="tag">σ-Hole-catalyzed bromination of arenes</span>
+          <span class="tag">Hantzsch reaction</span>
+          <span class="tag">Friedel–Crafts benzylation</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;border-left:3px solid var(--accent-3)">
+      <span class="tag" style="background:rgba(255,209,102,.12);color:var(--accent-3);border-color:rgba(255,209,102,.3)">MSCA · Seal of Excellence</span>
+      <h3 style="margin-top:10px">Research proposal — polymer-based mechanochemistry</h3>
+      <p>A research proposal awarded a Marie Skłodowska-Curie Actions Seal of Excellence. It sets out a plan to pair mechanochemistry with polymer building blocks: using solvent-free ball-milling to build main-group and σ-hole compounds within polymer frameworks, with the aim of cleaner, more sustainable routes to catalytically useful materials. The idea joins two threads — the directional bonding of heavy main-group centres and the tunability of polymers — to explore reactivity that solution chemistry struggles to reach.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PUBLICATIONS ================= -->
+<section id="publications">
+  <div class="wrap">
+    <div class="kicker">Publications</div>
+    <h2 class="sec">Publications</h2>
+    <p class="sub">13 peer-reviewed papers — first author on 8, with one shared first authorship. Names in bold are mine; ‡ marks equal contribution.</p>
+
+    <div class="pub">
+      <div class="num">1</div>
+      <div>
+        <h4><b>Ahmad, A.</b>‡; Gupta, U.‡; Ghosh, S. Boron-Rich Metallaboranes from κ²-N,E-Chelated Ru Complexes (E = S or Se). <span class="badge">Shared first</span></h4>
+        <div class="meta"><i>Inorg. Chem.</i> 2025, 64, 18735–18750.</div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="num">2</div>
+      <div>
+        <h4><b>Ahmad, A.</b>; Gupta, U.; Jaiswal, S.; Ghosh, S. Homobimetallic Ruthenium Complexes Comprising Mercaptobenzothiazolyl Ligands. <span class="badge">First author</span></h4>
+        <div class="meta"><i>Organometallics</i> 2025, 44, 1362–1372.</div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="num">3</div>
+      <div>
+        <h4><b>Ahmad, A.</b>; Assanar, F.; Gupta, U.; Shukla, P.; Nagendran, S.; Ghosh, S. Insertion Reactions of GeCl₂ with κ²-N,S-Chelated Ru(II) Complexes. <span class="badge">First author</span></h4>
+        <div class="meta"><i>Eur. J. Inorg. Chem.</i> 2025, 28, e202400660.</div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="num">4</div>
+      <div>
+        <h4><b>Ahmad, A.</b>; Gayen, S.; Mishra, S.; Afsan, Z.; Bontemps, S.; Ghosh, S. Doubly Base-Stabilized Diborane(4) and Borato-Boronium Species. <span class="badge">First author</span></h4>
+        <div class="meta"><i>Inorg. Chem.</i> 2024, 63, 3376–3382.</div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="num">5</div>
+      <div>
+        <h4><b>Ahmad, A.</b>; Gayen, S.; Mishra, S.; Afsan, Z.; Vendier, L.; Ghosh, S. Borate Ligand Derived from CS₂: Ru Dithioformate and Trithia-Borinane Complexes. <span class="badge">First author</span></h4>
+        <div class="meta"><i>Polyhedron</i> 2024, 256, 116986.</div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="num">6</div>
+      <div>
+        <h4>Saha, S.; Assanar, F.; <b>Ahmad, A.</b>; Bains, A.; Nagendran, S.; Ghosh, S. Group 8 Transition Metal Germyl Complexes.</h4>
+        <div class="meta"><i>Organometallics</i> 2024, 43, 718–725.</div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="num">7</div>
+      <div>
+        <h4><b>Ahmad, A.</b>; Saha, S.; Zafar, M.; Roisnel, T.; Ghosh, P.; Ghosh, S. Facial and Meridional Stereoisomers of κ²-N,S-Chelated Ru Borate Complexes. <span class="badge">First author</span></h4>
+        <div class="meta"><i>Eur. J. Org. Chem.</i> 2023, 26, e202201283.</div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="num">8</div>
+      <div>
+        <h4><b>Ahmad, A.</b>; Saha, S.; Zafar, M.; Cordier, M.; Ghosh, S. Ruthena-octahydrotetraborane Complexes. <span class="badge">First author</span></h4>
+        <div class="meta"><i>Eur. J. Inorg. Chem.</i> 2023, 26, e202300196.</div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="num">9</div>
+      <div>
+        <h4><b>Ahmad, A.</b>‡; Zafar, M.‡; Saha, S.; Rongala, R.; Roisnel, T.; Ghosh, S. Cooperative B–H Bond Activation by κ²-N,S-Chelated Complexes. <span class="badge">Shared first</span></h4>
+        <div class="meta"><i>Chem. Sci.</i> 2022, 13, 8567–8575.</div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="num">10</div>
+      <div>
+        <h4>Afsan, Z.; <b>Ahmad, A.</b>; Zafar, M.; Das, A.; Roisnel, T.; Ghosh, S. κ²-N,S-Chelated Ru(II) Complexes with 1,4-Diethynylbenzene.</h4>
+        <div class="meta"><i>Polyhedron</i> 2022, 227, 116120.</div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="num">11</div>
+      <div>
+        <h4>Zafar, M.; Rongala, R.; <b>Ahmad, A.</b>; Antharjanam, P. K. S.; Bontemps, S.; Sabo-Etienne, S.; Ghosh, S. Cooperative B–H and Si–H Bond Activations.</h4>
+        <div class="meta"><i>Inorg. Chem.</i> 2021, 60, 1183–1194.</div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="num">12</div>
+      <div>
+        <h4>Zafar, M.; Rongala, R.; Pathak, K.; <b>Ahmad, A.</b>; Roisnel, T.; Ghosh, S. Five-Membered Ruthenacycles: Ligand-Assisted Alkyne Insertion. <span class="badge">Hot Paper</span></h4>
+        <div class="meta"><i>Chem. Eur. J.</i> 2019, 25, 13537–13546.</div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="num">13</div>
+      <div>
+        <h4>Gupta, U.; <b>Ahmad, A.</b>; Ghosh, S. Divergent Reactivity of κ²-N,S-Chelated Ruthenium Borate Complexes with Borane and Dithioformates.</h4>
+        <div class="meta"><i>Inorg. Chim. Acta</i> 2026 (under minor revision).</div>
+      </div>
+    </div>
+
+    <div class="note">✍️ Three manuscripts in preparation (dissymmetric diaryltellanes; carborane-based antimony σ-hole compounds for catalysis; diborane(4) with heavier chalcogens). Full list with links on <a href="https://scholar.google.com/citations?user=lv7juRMAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>.</div>
+  </div>
+</section>
+
+
+<!-- ================= GENERAL CHEMISTRY ================= -->
+<section id="chemistry">
+  <div class="wrap">
+    <div class="kicker">Chemistry 101</div>
+    <h2 class="sec">A little general chemistry</h2>
+    <p class="sub">Short explainers for visitors who aren't chemists — a friendly way into the ideas behind the research.</p>
+    <div class="grid cols-2">
+      <div class="card elem">
+        <div class="tile"><span class="sym">Te</span><span class="nm">52</span></div>
+        <div><h3>What is a "σ-hole"?</h3><p>Heavy atoms like tellurium have a patch of positive charge opposite a bond — a σ-hole. It lets them grab onto electron-rich partners, a bit like a weak, directional handshake. This is the basis of chalcogen bonding.</p></div>
+      </div>
+      <div class="card elem">
+        <div class="tile"><span class="sym">B</span><span class="nm">5</span></div>
+        <div><h3>Why boron is special</h3><p>Boron is electron-poor, so it forms unusual bridged bonds and clusters (boranes). Coaxing metals to activate B–H bonds opens routes to new catalysts and materials.</p></div>
+      </div>
+      <div class="card elem">
+        <div class="tile"><span class="sym">Ru</span><span class="nm">44</span></div>
+        <div><h3>Metals that "activate" bonds</h3><p>Some transition metals can slip into strong, unreactive bonds (C–H, Si–H) and break them under mild conditions — the first step in turning cheap feedstocks into useful molecules.</p></div>
+      </div>
+      <div class="card elem">
+        <div class="tile"><span class="sym">⚗︎</span><span class="nm">mech</span></div>
+        <div><h3>Chemistry without solvent</h3><p>Mechanochemistry runs reactions by grinding solids together in a ball mill. It often skips litres of solvent, making synthesis cleaner and sometimes unlocking products you can't make in solution.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GENERAL ORGANIC CHEMISTRY ================= -->
+<section id="ochem">
+  <div class="wrap">
+    <div class="kicker">Study</div>
+    <h2 class="sec">General organic chemistry</h2>
+    <p class="sub">The fundamental effects that govern organic reactivity. Open a folder to read the details.</p>
+    <div class="ocfolders" id="ocFolders"></div>
+  </div>
+</section>
+<div id="ocModal" class="gmodal">
+  <div class="gmodal-panel">
+    <div class="gmodal-head">
+      <button class="gmodal-back" id="ocBack">‹ All topics</button>
+      <span class="gmodal-title" id="ocTitle"></span>
+    </div>
+    <div class="oc-content" id="ocContent"></div>
+  </div>
+</div>
+
+<!-- ================= NMR ================= -->
+<section id="nmr">
+  <div class="wrap">
+    <div class="kicker">Spectroscopy</div>
+    <h2 class="sec">NMR spectroscopy</h2>
+    <p class="sub">Active nuclei, chemical-shift windows and the coupling constants (in Hz) that link protons to other nuclei. Open a folder for the details.</p>
+    <svg class="nmr-strip" viewBox="0 0 900 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="20" y1="95" x2="880" y2="95" stroke="var(--line)" stroke-width="1.5"/>
+      <g stroke="var(--accent)" stroke-width="2.4" fill="none">
+        <path d="M60 95 L60 40"/><path d="M120 95 L120 55"/>
+        <path d="M300 95 L294 60 M300 95 L306 60"/>
+        <path d="M470 95 L458 65 M470 95 L470 45 M470 95 L482 65"/>
+        <path d="M660 95 L648 70 M660 95 L656 50 M660 95 L664 50 M660 95 L672 70"/>
+        <path d="M800 95 L800 62"/>
+      </g>
+      <g fill="var(--muted)" font-size="12" font-family="Arial">
+        <text x="52" y="112">s</text><text x="292" y="112">d</text><text x="462" y="112">t</text><text x="652" y="112">q</text>
+        <text x="820" y="99">ppm</text>
+      </g>
+    </svg>
+    <div class="ocfolders" id="nmrFolders"></div>
+  </div>
+</section>
+
+<!-- ================= LAB ================= -->
+<section id="lab">
+  <div class="wrap">
+    <div class="kicker">Practice</div>
+    <h2 class="sec">Working in the lab</h2>
+    <p class="sub">How to organise your work, keep records, and record clean NMR, IR, UV-Vis and MS data — from the basics to good habits.</p>
+    <div class="ocfolders" id="labFolders"></div>
+  </div>
+</section>
+
+<!-- ================= USEFUL LINKS ================= -->
+<section id="links">
+  <div class="wrap">
+    <div class="kicker">Toolbox</div>
+    <h2 class="sec">Useful links</h2>
+    <p class="sub">Free tools and databases I reach for — molecule building, spectra, crystallography, and computation.</p>
+    <div class="grid cols-3">
+      <a class="card linkcard" href="https://app.molview.com/" target="_blank" rel="noopener"><h3>🧬 MolView</h3><p>Build molecules and view them in 3D straight from the browser.</p><span class="go">Open ↗</span></a>
+      <a class="card linkcard" href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener"><h3>🔎 PubChem</h3><p>NIH database of compounds, properties and bioactivity.</p><span class="go">Open ↗</span></a>
+      <a class="card linkcard" href="https://www.chemspider.com/" target="_blank" rel="noopener"><h3>⚛ ChemSpider</h3><p>Royal Society of Chemistry structure, property and spectra search.</p><span class="go">Open ↗</span></a>
+      <a class="card linkcard" href="https://webbook.nist.gov/chemistry/" target="_blank" rel="noopener"><h3>📊 NIST WebBook</h3><p>Reference thermochemistry and IR / mass-spectral data.</p><span class="go">Open ↗</span></a>
+      <a class="card linkcard" href="https://sdbs.db.aist.go.jp/" target="_blank" rel="noopener"><h3>📈 SDBS</h3><p>Free NMR, IR and mass spectra of organic compounds.</p><span class="go">Open ↗</span></a>
+      <a class="card linkcard" href="http://www.crystallography.net/cod/" target="_blank" rel="noopener"><h3>🔷 Crystallography Open Database</h3><p>Open-access repository of crystal structures.</p><span class="go">Open ↗</span></a>
+      <a class="card linkcard" href="https://www.ccdc.cam.ac.uk/structures/" target="_blank" rel="noopener"><h3>🗂 CCDC Access Structures</h3><p>Search and view published small-molecule crystal structures.</p><span class="go">Open ↗</span></a>
+      <a class="card linkcard" href="https://www.olexsys.org/olex2/" target="_blank" rel="noopener"><h3>💠 Olex2</h3><p>Free software for small-molecule crystal-structure refinement.</p><span class="go">Open ↗</span></a>
+      <a class="card linkcard" href="https://avogadro.cc/" target="_blank" rel="noopener"><h3>🧪 Avogadro</h3><p>Open-source molecular editor, builder and visualizer.</p><span class="go">Open ↗</span></a>
+      <a class="card linkcard" href="https://www.organic-chemistry.org/" target="_blank" rel="noopener"><h3>🔬 Organic Chemistry Portal</h3><p>Named reactions, protocols and reaction literature.</p><span class="go">Open ↗</span></a>
+      <a class="card linkcard" href="https://www.basissetexchange.org/" target="_blank" rel="noopener"><h3>Σ Basis Set Exchange</h3><p>Basis sets for quantum-chemistry and DFT calculations.</p><span class="go">Open ↗</span></a>
+      <a class="card linkcard" href="https://ptable.com/" target="_blank" rel="noopener"><h3>🧾 Ptable</h3><p>Interactive periodic table with properties and data.</p><span class="go">Open ↗</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="kicker">Gallery</div>
+    <h2 class="sec">Photos</h2>
+    <p class="sub">Chemistry and life outside the lab — computations, crystals, structures, conferences, travel, and friends.</p>
+    <div class="gfolders" id="gfolders"></div>
+  </div>
+</section>
+
+<!-- folder popup -->
+<div id="gmodal" class="gmodal">
+  <div class="gmodal-panel">
+    <div class="gmodal-head">
+      <button class="gmodal-back" id="gmBack">‹ All folders</button>
+      <span class="gmodal-title" id="gmTitle"></span>
+      <span class="gmodal-count" id="gmCount"></span>
+    </div>
+    <div class="ggrid" id="gmGrid"></div>
+  </div>
+</div>
+
+<div id="glightbox" class="glightbox">
+  <div class="gl-img" id="glImg"></div>
+  <button class="gl-close" id="glClose" aria-label="close">×</button>
+  <button class="gl-nav gl-prev" id="glPrev" aria-label="previous">‹</button>
+  <button class="gl-nav gl-next" id="glNext" aria-label="next">›</button>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="kicker">Contact</div>
+    <h2 class="sec">Get in touch</h2>
+    <p class="sub">Open to collaborations and academic positions. Available to start immediately.</p>
+    <div class="contact-grid">
+      <a class="cline" href="mailto:iamasif175@gmail.com"><span class="ic">@</span><span><span class="k">Email</span><br/><span class="v">iamasif175@gmail.com</span></span></a>
+      <div class="cline"><span class="ic">⌖</span><span><span class="k">Location</span><br/><span class="v">Institut CARMeN, University of Caen Normandy</span></span></div>
+      <a class="cline" href="https://scholar.google.com/citations?user=lv7juRMAAAAJ&hl=en" target="_blank" rel="noopener"><span class="ic">🎓</span><span><span class="k">Google Scholar</span><br/><span class="v">View citations &amp; profile</span></span></a>
+      <a class="cline" href="https://www.linkedin.com/in/asif-ahmad-8960991a6/" target="_blank" rel="noopener"><span class="ic">in</span><span><span class="k">LinkedIn</span><br/><span class="v">asif-ahmad-8960991a6</span></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- reaction click-transition overlay -->
+<div id="rxn" class="rxn-overlay">
+  <div class="rxn-card">
+    <div class="rxn-stage" id="rxnStage"></div>
+    <div class="rxn-eq" id="rxnEq"></div>
+    <div class="rxn-hint">reaction complete…</div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Dr. Asif Ahmad · Synthetic &amp; Organometallic Chemist · Built as a static site for GitHub Pages.</div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+
+  /* ---- reaction click transitions ---- */
+  (function(){
+    var palette=['#7aa2ff','#38e1b0','#ffd166','#ff9ecf','#b98cff'];
+    var RXN={
+      water:  {eq:'CH₃COOH + C₂H₅OH → CH₃COOC₂H₅ + H₂O', re:['CH₃COOH','C₂H₅OH'],   prod:'CH₃COOC₂H₅',  pc:'#7ce6ff'},  // esterification
+      co2:    {eq:'CH₄ + 2 O₂ → CO₂ + 2 H₂O',            re:['CH₄','O₂'],           prod:'CO₂ + H₂O',    pc:'#ff9e6b'},  // combustion
+      salt:   {eq:'C₂H₄ + H₂ → C₂H₆',                    re:['C₂H₄','H₂'],          prod:'C₂H₆',         pc:'#8ef0c0'},  // hydrogenation
+      ammonia:{eq:'CH₄ + Cl₂ → CH₃Cl + HCl',             re:['CH₄','Cl₂'],          prod:'CH₃Cl',        pc:'#b6a0ff'},  // halogenation
+      hcl:    {eq:'C₂H₄ + Br₂ → C₂H₄Br₂',                re:['C₂H₄','Br₂'],         prod:'C₂H₄Br₂',      pc:'#ffd166'},  // addition
+      neutral:{eq:'CH₃COOH + NaOH → CH₃COONa + H₂O',     re:['CH₃COOH','NaOH'],     prod:'CH₃COONa',     pc:'#7ce6ff'},  // neutralisation
+      decomp: {eq:'C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂',          re:['C₆H₁₂O₆'],            prod:'C₂H₅OH + CO₂', pc:'#a0d8ff'},  // fermentation
+      rust:   {eq:'n C₂H₄ → (–CH₂–CH₂–)ₙ',               re:['C₂H₄','C₂H₄','C₂H₄'], prod:'(C₂H₄)ₙ',      pc:'#e0a06a'}   // polymerisation
+    };
+    var ov=document.getElementById('rxn'), stage=document.getElementById('rxnStage'), eqEl=document.getElementById('rxnEq');
+    var busy=false;
+    function play(def, done){
+      if(busy){ if(done)done(); return; }
+      busy=true;
+      stage.innerHTML=''; eqEl.textContent='';
+      var n=def.re.length, atoms=[];
+      def.re.forEach(function(sym,i){
+        var d=document.createElement('div'); d.className='atom'; d.textContent=sym;
+        d.style.background=palette[i%palette.length];
+        var spread=(i-(n-1)/2)*108;
+        d.style.transform='translate('+spread+'px,0) scale(1)';
+        stage.appendChild(d); atoms.push(d);
+      });
+      ov.classList.add('show');
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        atoms.forEach(function(a){ a.style.transform='translate(0,0) scale(.55)'; a.style.opacity='.15'; });
+      }); });
+      setTimeout(function(){
+        var b=document.createElement('div'); b.className='burst'; stage.appendChild(b);
+        var p=document.createElement('div'); p.className='product'; p.textContent=def.prod; p.style.color=def.pc; stage.appendChild(p);
+        eqEl.textContent=def.eq;
+        requestAnimationFrame(function(){ p.style.transform='scale(1)'; p.style.opacity='1'; });
+      },520);
+      setTimeout(function(){ ov.classList.remove('show'); busy=false; if(done)done(); },1450);
+    }
+    document.querySelectorAll('[data-rxn]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        var def=RXN[this.getAttribute('data-rxn')]; if(!def) return;
+        e.preventDefault();
+        var href=this.getAttribute('href'), newtab=(this.target==='_blank'), dl=this.hasAttribute('download');
+        play(def, function(){
+          if(newtab){ window.open(href,'_blank','noopener'); }
+          else if(dl){ var l=document.createElement('a'); l.href=href; l.setAttribute('download',''); document.body.appendChild(l); l.click(); l.remove(); }
+          else if(href){ location.href=href; }
+        });
+      });
+    });
+  })();
+
+  /* ---- photo gallery: folders -> popup -> lightbox (view-only) ---- */
+  (function(){
+    var GAL={
+      "DFT & Computation":["g01.jpg","g02.jpg","g03.jpg","g04.jpg","g05.jpg","g06.jpg"],
+      "Reactions & Lab":["g08.jpg","g09.jpg","g10.jpg","g11.jpg","g13.jpg","g14.jpg"],
+      "Crystals":["g15.jpg","g16.jpg","g17.jpg"],
+      "X-ray & Spectra":["g18.jpg","g19.jpg","g20.jpg","g21.jpg","g22.jpg"],
+      "Conferences & Posters":["g23.jpg","g24.jpg","g25.jpg"],
+      "Travel & Places":["g27.jpg","g28.jpg","g30.jpg","g33.jpg","g34.jpg","g35.jpg"],
+      "Friends & Hiking":["g38.jpg","g39.jpg","g40.jpg","g41.jpg","g42.jpg"]
+    };
+    var foldersEl=document.getElementById('gfolders');
+    var modal=document.getElementById('gmodal'), mGrid=document.getElementById('gmGrid'),
+        mTitle=document.getElementById('gmTitle'), mCount=document.getElementById('gmCount');
+    var lb=document.getElementById('glightbox'), lbImg=document.getElementById('glImg');
+    if(!foldersEl) return;
+    var cats=Object.keys(GAL), flat=[], idx=0;
+    function url(f){ return 'photos/'+f; }
+    var ICONS={
+      "DFT & Computation":'<svg viewBox="0 0 24 24" fill="none" stroke="#7aa2ff" stroke-width="1.6"><circle cx="12" cy="12" r="2.1" fill="#7aa2ff" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></svg>',
+      "Reactions & Lab":'<svg viewBox="0 0 24 24" fill="none" stroke="#38e1b0" stroke-width="1.6" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a1.5 1.5 0 0 0 1.4 2h11.2a1.5 1.5 0 0 0 1.4-2l-5-9V3"/><path d="M7.5 15h9"/><circle cx="11" cy="17.5" r="1" fill="#38e1b0" stroke="none"/><circle cx="14" cy="19" r=".8" fill="#38e1b0" stroke="none"/></svg>',
+      "Crystals":'<svg viewBox="0 0 24 24" fill="none" stroke="#b98cff" stroke-width="1.5" stroke-linejoin="round"><path d="M6 9l3-4h6l3 4-6 10z"/><path d="M6 9h12M9 5l3 14M15 5l-3 14"/></svg>',
+      "X-ray & Spectra":'<svg viewBox="0 0 24 24" fill="none" stroke="#ffd166" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 20l3-8 2 4 3-11 3 15 2-6 3 6"/></svg>',
+      "Conferences & Posters":'<svg viewBox="0 0 24 24" fill="none" stroke="#7ce6ff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M12 15v4M8 21h8M8 8h8M8 11h5"/></svg>',
+      "Travel & Places":'<svg viewBox="0 0 24 24" fill="none" stroke="#38e1b0" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
+      "Friends & Hiking":'<svg viewBox="0 0 24 24" fill="none" stroke="#ff9ecf" stroke-width="1.6" stroke-linejoin="round"><path d="M3 20h18L14 7l-3 5-2-3z"/><circle cx="17.5" cy="6" r="1.6" fill="#ffd166" stroke="none"/></svg>'
+    };
+    cats.forEach(function(c){
+      var list=GAL[c];
+      var card=document.createElement('div'); card.className='gfolder';
+      var badge=document.createElement('div'); badge.className='ficon'; badge.innerHTML=ICONS[c]||'';
+      var cover=document.createElement('div'); cover.className='cover';
+      cover.style.backgroundImage='url("'+url(list[0])+'")';
+      var meta=document.createElement('div'); meta.className='meta';
+      meta.innerHTML='<span class="name">'+c+'</span><span class="count">'+list.length+' photos</span>';
+      card.appendChild(cover); card.appendChild(badge); card.appendChild(meta);
+      card.addEventListener('click',function(){ openFolder(c); });
+      foldersEl.appendChild(card);
+    });
+    function openFolder(c){
+      var list=GAL[c];
+      mTitle.textContent=c; mCount.textContent=list.length+' photos';
+      mGrid.innerHTML='';
+      list.forEach(function(f,i){
+        var d=document.createElement('div'); d.className='gphoto';
+        d.style.backgroundImage='url("'+url(f)+'")';
+        d.addEventListener('click',function(){ flat=list; idx=i; openLB(); });
+        mGrid.appendChild(d);
+      });
+      modal.classList.add('show'); modal.scrollTop=0; document.body.style.overflow='hidden';
+    }
+    function closeFolder(){ modal.classList.remove('show'); document.body.style.overflow=''; }
+    document.getElementById('gmBack').addEventListener('click',closeFolder);
+    function show(){ lbImg.style.backgroundImage='url("'+url(flat[idx])+'")'; }
+    function openLB(){ lb.classList.add('show'); show(); }
+    function closeLB(){ lb.classList.remove('show'); }
+    function nav(d){ idx=(idx+d+flat.length)%flat.length; show(); }
+    document.getElementById('glClose').addEventListener('click',closeLB);
+    document.getElementById('glPrev').addEventListener('click',function(e){e.stopPropagation();nav(-1);});
+    document.getElementById('glNext').addEventListener('click',function(e){e.stopPropagation();nav(1);});
+    lb.addEventListener('click',function(e){ if(e.target===lb) closeLB(); });
+    document.addEventListener('keydown',function(e){
+      if(lb.classList.contains('show')){ if(e.key==='Escape')closeLB(); else if(e.key==='ArrowLeft')nav(-1); else if(e.key==='ArrowRight')nav(1); }
+      else if(modal.classList.contains('show') && e.key==='Escape'){ closeFolder(); }
+    });
+    ['contextmenu','dragstart'].forEach(function(ev){
+      document.addEventListener(ev,function(e){ if(e.target.closest('#gallery,#gmodal,#glightbox,#cvPages')) e.preventDefault(); });
+    });
+  })();
+
+  /* ---- general organic chemistry: folders -> popup ---- */
+  (function(){
+    var OC=[
+      {sym:'δ', col:'linear-gradient(135deg,#7aa2ff,#38e1b0)', title:'Electronic Effects', sub:'Inductive · resonance · hyperconjugation',
+       html:"<h4>Definition</h4><p>Electronic effects are the ways electron density is pushed or pulled through a molecule's bonds and π-system. The four classic effects are inductive (I), resonance/mesomeric (M), hyperconjugation and electromeric (E).</p><h4>What they are</h4><ul><li><b>Inductive (–I / +I):</b> permanent polarisation of σ-bonds from electronegativity differences, passed along the σ-chain and fading with distance. –I groups (–NO₂, –CN, –COOH, halogens) withdraw; alkyl groups are weakly +I.</li><li><b>Resonance (+M / –M):</b> delocalisation of π-electrons or lone pairs through conjugation. +M donates (–OH, –OR, –NH₂); –M withdraws (–NO₂, –C=O, –CN).</li><li><b>Hyperconjugation:</b> overlap of σ(C–H) electrons with an adjacent empty p-orbital or π-system; more α-H means more stabilisation.</li><li><b>Electromeric:</b> a temporary, complete π-shift, only while a reagent attacks.</li></ul><h4>Examples</h4><p>–NO₂ is both –I and –M; –OCH₃ is –I but +M (the +M usually wins). Alkyl groups stabilise carbocations by +I and hyperconjugation. Resonance makes carboxylate (RCOO⁻) far more stable than an alkoxide.</p><h4>How to use it</h4><p>To judge reactivity, acidity or the stability of an intermediate, add up the effects at the key atom: electron withdrawal stabilises negative charge; electron donation stabilises positive charge. When a group both donates by resonance and withdraws by induction, decide which dominates.</p><h4>Worked example</h4><p><b>Q:</b> Which is more acidic, phenol or ethanol?<br><b>A:</b> Deprotonation gives phenoxide vs ethoxide. In phenoxide the negative charge is delocalised over the ring by resonance, spreading and stabilising it; ethoxide's charge stays localised on one oxygen. The more stable conjugate base means phenol (pKa ≈ 10) is much more acidic than ethanol (pKa ≈ 16).</p>"},
+      {sym:'H⁺', col:'linear-gradient(135deg,#ff9ecf,#b98cff)', title:'Acidity & Basicity', sub:'What sets pKa',
+       html:"<h4>Definition</h4><p>An acid donates a proton (H⁺); a base accepts one (Brønsted–Lowry). Strength is measured by pKa — the lower the pKa, the stronger the acid.</p><h4>What sets it</h4><p>Acid strength depends on the stability of the conjugate base. Five factors (Atom, Resonance, Inductive, Orbital/hybridisation, Solvation):</p><ul><li><b>Atom:</b> down a group, bigger atoms hold charge better (HI &gt; HBr &gt; HCl &gt; HF); across a period, higher electronegativity wins.</li><li><b>Resonance:</b> delocalised charge is more stable (carboxylate ≫ alkoxide).</li><li><b>Inductive:</b> nearby electron-withdrawing groups stabilise the anion (Cl₃C–COOH &gt; CH₃COOH).</li><li><b>Orbital:</b> more s-character = more acidic (HC≡CH &gt; H₂C=CH₂ &gt; H₃C–CH₃).</li><li><b>Solvation:</b> better-solvated anions are more stable.</li></ul><h4>Examples</h4><p>Acetic acid (pKa 4.76) is far more acidic than ethanol (16). Trifluoroacetic acid (0.23) beats acetic acid because three F atoms withdraw inductively. Aniline is a weaker base than cyclohexylamine because the N lone pair is tied up in the ring.</p><h4>How to use it</h4><p>An acid–base equilibrium always favours the side with the weaker acid (higher pKa). To rank two acids, draw both conjugate bases and see which is better stabilised.</p><h4>Worked example</h4><p><b>Q:</b> Will NaOH fully deprotonate ethanol?<br><b>A:</b> Ethanol pKa ≈ 16, water pKa ≈ 15.7. In EtOH + OH⁻ ⇌ EtO⁻ + H₂O the product acid (water) is almost as strong as the reactant acid, so only a roughly 1:1 amount of ethoxide forms — NaOH is not strong enough. A stronger base like NaH (conjugate acid H₂, pKa ≈ 36) drives it to completion.</p>"},
+      {sym:'⊕', col:'linear-gradient(135deg,#ffd166,#ff9e6b)', title:'Reactive Intermediates', sub:'Cations · anions · radicals · carbenes',
+       html:"<h4>Definition</h4><p>Reactive intermediates are short-lived, high-energy species formed during a reaction: carbocations, carbanions, free radicals and carbenes.</p><h4>What they are</h4><ul><li><b>Carbocation (⊕):</b> 6-electron positive carbon; stabilised by +I, hyperconjugation and resonance → 3° &gt; 2° &gt; 1° &gt; methyl (allylic/benzylic extra-stable).</li><li><b>Carbanion (⊖):</b> negative carbon with a lone pair; stabilised by –I, resonance with C=O and s-character → order reversed: methyl &gt; 1° &gt; 2° &gt; 3°.</li><li><b>Free radical (·):</b> neutral, one unpaired electron; stabilised like cations, 3° &gt; 2° &gt; 1°.</li><li><b>Carbene (:CR₂):</b> 6-electron neutral carbon; singlet or triplet.</li></ul><h4>Examples</h4><p>The tert-butyl cation is a stable 3° carbocation; the allyl cation is resonance-stabilised; an enolate is a resonance-stabilised carbanion; benzylic radicals form easily in NBS bromination.</p><h4>How to use it</h4><p>Identify the intermediate a reaction passes through, then use its stability to predict the rate and the major product — the more stable the intermediate, the faster the step and the more favoured the pathway.</p><h4>Worked example</h4><p><b>Q:</b> Which reacts faster by SN1, 2-bromo-2-methylpropane or 1-bromobutane?<br><b>A:</b> SN1 goes through a carbocation. 2-bromo-2-methylpropane gives a stable 3° cation; 1-bromobutane would give a very unstable 1° cation. The 3° substrate ionises far faster, so it reacts much faster by SN1.</p>"},
+      {sym:'⌬', col:'linear-gradient(135deg,#38e1b0,#7aa2ff)', title:'Aromaticity', sub:"Hückel's (4n+2) rule",
+       html:"<h4>Definition</h4><p>Aromaticity is the extra stability of certain cyclic, conjugated molecules whose delocalised π-electrons satisfy Hückel's rule.</p><h4>The rule</h4><p>A species is <b>aromatic</b> if it is (1) cyclic, (2) planar, (3) fully conjugated (an unbroken loop of p-orbitals) and (4) has (4n+2) π-electrons (n = 0, 1, 2 … i.e. 2, 6, 10 …).</p><ul><li><b>Antiaromatic:</b> meets 1–3 but has 4n π-electrons (4, 8 …) — destabilised (cyclobutadiene).</li><li><b>Non-aromatic:</b> not planar or not fully conjugated (cyclohexane).</li></ul><h4>Examples</h4><p>Benzene (6 π-e, n=1). The cyclopentadienyl anion and tropylium cation (both 6 π-e) are aromatic ions; pyridine and furan are aromatic heterocycles; cyclobutadiene (4 π-e) is antiaromatic.</p><h4>How to use it</h4><p>Aromatic stability explains why benzene substitutes rather than adds, why some ions form readily, and why aromatic protons appear downfield in ¹H NMR (ring current).</p><h4>Worked example</h4><p><b>Q:</b> Is the cyclopentadienyl anion aromatic?<br><b>A:</b> The ring is cyclic and planar; removing the CH₂ proton puts a lone pair into the π-system, making all five carbons sp² and fully conjugated. π-electrons = 2 + 2 + 2 (the lone pair) = 6 = 4n+2 with n=1. All four criteria met → aromatic, which is why cyclopentadiene (pKa ≈ 16) is unusually acidic for a hydrocarbon.</p>"},
+      {sym:'Sɴ', col:'linear-gradient(135deg,#b98cff,#7aa2ff)', title:'Substitution & Elimination', sub:'SN1/SN2 · E1/E2',
+       html:"<h4>Definition</h4><p>In substitution a nucleophile replaces a leaving group; in elimination a base removes H and the leaving group to form a π-bond. The four mechanisms are SN1, SN2, E1 and E2.</p><h4>What decides them</h4><table><tr><th></th><th>Substrate</th><th>Reagent</th><th>Kinetics</th></tr><tr><td>SN2</td><td>methyl, 1°</td><td>strong Nu</td><td>2nd order, inversion</td></tr><tr><td>SN1</td><td>3°</td><td>weak Nu, protic</td><td>1st order, racemises</td></tr><tr><td>E2</td><td>2°, 3°</td><td>strong bulky base</td><td>2nd order, anti-periplanar</td></tr><tr><td>E1</td><td>3°</td><td>weak base, heat</td><td>1st order, via cation</td></tr></table><h4>Examples</h4><p>1-bromobutane + NaCN → SN2; tert-butyl bromide in water → SN1/E1; 2-bromobutane + KOtBu → E2 (bulky base, Hofmann alkene).</p><h4>How to use it</h4><p>Check four things in order: substrate class (1°/2°/3°), reagent (strong/weak, nucleophile vs base, bulky?), solvent and temperature. Together they point to one dominant pathway and its regio-/stereochemistry.</p><h4>Worked example</h4><p><b>Q:</b> 2-bromo-2-methylbutane is warmed with a little ethanol. Product?<br><b>A:</b> The substrate is 3° (rules out SN2/E2 with a weak reagent) and ethanol is a weak nucleophile/base and polar protic — SN1/E1 through the 3° carbocation. You get the ether (SN1) plus the more-substituted alkene, 2-methyl-2-butene, as the major elimination product (Zaitsev).</p>"},
+      {sym:'R/S', col:'linear-gradient(135deg,#7ce6ff,#38e1b0)', title:'Stereochemistry', sub:'Chirality · isomerism · conformation',
+       html:"<h4>Definition</h4><p>Stereochemistry is the study of the 3-D arrangement of atoms and how it affects properties and reactions.</p><h4>Key ideas</h4><ul><li><b>Isomers:</b> constitutional (different connectivity) vs stereoisomers (same connectivity, different arrangement).</li><li><b>Chirality:</b> a carbon with four different groups is a stereocentre; its non-superimposable mirror image is its enantiomer.</li><li><b>Enantiomers vs diastereomers:</b> mirror-image pairs vs non-mirror stereoisomers (cis/trans, or ≥2 stereocentres).</li><li><b>R/S:</b> rank the four groups by CIP priority (atomic number); point the lowest away; 1→2→3 clockwise = R, anticlockwise = S.</li></ul><h4>Examples</h4><p>(R)- and (S)-lactic acid are enantiomers. meso-tartaric acid has two stereocentres but an internal mirror plane, so it is achiral. CHFClBr is chiral.</p><h4>How to use it</h4><p>Predict optical activity, count stereoisomers (up to 2ⁿ for n stereocentres), and track stereochemistry through reactions (SN2 inverts, SN1 racemises, E2 is anti-periplanar).</p><h4>Worked example</h4><p><b>Q:</b> Assign R/S to the carbon in CHFClBr.<br><b>A:</b> Priorities by atomic number: Br (35) &gt; Cl (17) &gt; F (9) &gt; H (1). With H pointing away, trace Br → Cl → F: clockwise = R, anticlockwise = S. (The measured sign of rotation, + or −, is separate and does not map onto R/S.)</p>"},
+      {sym:'mol', col:'linear-gradient(135deg,#ffd166,#38e1b0)', title:'Mole Concept & Stoichiometry', sub:'Moles · limiting reagent · yield',
+       html:"<h4>Definition</h4><p>The mole is the SI unit of amount of substance: one mole is 6.022 × 10²³ particles (Avogadro's number, N<sub>A</sub>). A substance's molar mass in g/mol equals its formula mass in amu.</p><h4>Core relationships</h4><ul><li><b>Moles from mass:</b> n = mass (g) ÷ molar mass (g/mol).</li><li><b>Number of particles:</b> N = n × N<sub>A</sub>.</li><li><b>Gases:</b> 1 mol of ideal gas ≈ 22.4 L at STP; otherwise use PV = nRT.</li><li><b>Solutions:</b> molarity M = moles of solute ÷ litres of solution.</li></ul><h4>Reaction stoichiometry — the steps</h4><p>1. Write and <b>balance</b> the equation. 2. Convert the known quantity to <b>moles</b>. 3. Use the <b>mole ratio</b> from the coefficients to get moles of the target. 4. Convert back to mass/volume. 5. With two reactants, find the <b>limiting reagent</b> (the one giving fewer moles of product).</p><h4>Key terms</h4><ul><li><b>Limiting reagent:</b> the reactant that runs out first and caps the yield.</li><li><b>Theoretical yield:</b> the product predicted if the limiting reagent is fully consumed.</li><li><b>Percentage yield:</b> (actual ÷ theoretical) × 100%.</li></ul><h4>Worked example</h4><p><b>Q:</b> How much water forms from 4 g H₂ and 32 g O₂? &nbsp;&nbsp;2 H₂ + O₂ → 2 H₂O.</p><p><b>1 · Moles:</b> n(H₂) = 4 ÷ 2 = 2 mol; n(O₂) = 32 ÷ 32 = 1 mol.<br><b>2 · Limiting reagent:</b> the equation needs H₂ : O₂ = 2 : 1, and we have exactly 2 : 1, so both are fully consumed.<br><b>3 · Mole ratio:</b> 2 mol H₂ → 2 mol H₂O.<br><b>4 · Mass:</b> m(H₂O) = 2 mol × 18 g/mol = <b>36 g</b>.</p><p>If only 16 g O₂ (0.5 mol) were used, O₂ would be limiting: 0.5 mol O₂ → 1 mol H₂O = 18 g, leaving 1 mol H₂ unreacted.</p>"}
+    ];
+    var host=document.getElementById('ocFolders');
+    var modal=document.getElementById('ocModal'), title=document.getElementById('ocTitle'), content=document.getElementById('ocContent');
+    if(!host) return;
+    OC.forEach(function(t){
+      var card=document.createElement('div'); card.className='ocfolder';
+      var sym=document.createElement('div'); sym.className='sym'; sym.textContent=t.sym; sym.style.background=t.col; sym.style.fontSize=(t.sym.length>2?'13px':'19px');
+      var meta=document.createElement('div'); meta.innerHTML='<div class="t">'+t.title+'</div><div class="s">'+t.sub+'</div>';
+      card.appendChild(sym); card.appendChild(meta);
+      card.addEventListener('click',function(){ title.textContent=t.title; content.innerHTML=t.html; modal.classList.add('show'); modal.scrollTop=0; document.body.style.overflow='hidden'; });
+      host.appendChild(card);
+    });
+    function close(){ modal.classList.remove('show'); document.body.style.overflow=''; }
+    document.getElementById('ocBack').addEventListener('click',close);
+    modal.addEventListener('click',function(e){ if(e.target===modal) close(); });
+    document.addEventListener('keydown',function(e){ if(modal.classList.contains('show') && e.key==='Escape') close(); });
+  })();
+
+  /* ---- NMR & Lab folders (reuse the OC popup) ---- */
+  (function(){
+    var modal=document.getElementById('ocModal'), title=document.getElementById('ocTitle'), content=document.getElementById('ocContent');
+    if(!modal) return;
+    function open(t){ title.textContent=t.title; content.innerHTML=t.html; modal.classList.add('show'); modal.scrollTop=0; document.body.style.overflow='hidden'; }
+    function close(){ modal.classList.remove('show'); document.body.style.overflow=''; }
+    modal.addEventListener('click',function(e){ if(e.target===modal) close(); });
+    document.addEventListener('keydown',function(e){ if(modal.classList.contains('show') && e.key==='Escape') close(); });
+    function build(hostId,data){
+      var host=document.getElementById(hostId); if(!host) return;
+      data.forEach(function(t){
+        var card=document.createElement('div'); card.className='ocfolder';
+        var sym=document.createElement('div'); sym.className='sym'; sym.textContent=t.sym; sym.style.background=t.col; sym.style.fontSize=(t.sym.length>2?'13px':'19px');
+        var meta=document.createElement('div'); meta.innerHTML='<div class="t">'+t.title+'</div><div class="s">'+t.sub+'</div>';
+        card.appendChild(sym); card.appendChild(meta);
+        card.addEventListener('click',function(){ open(t); });
+        host.appendChild(card);
+      });
+    }
+    var G1='linear-gradient(135deg,#7aa2ff,#38e1b0)', G2='linear-gradient(135deg,#ff9ecf,#b98cff)',
+        G3='linear-gradient(135deg,#ffd166,#ff9e6b)', G4='linear-gradient(135deg,#b98cff,#7aa2ff)',
+        G5='linear-gradient(135deg,#7ce6ff,#38e1b0)', G6='linear-gradient(135deg,#38e1b0,#7aa2ff)';
+    var splitSVG="<div class='svgbox'><svg viewBox='0 0 660 160' xmlns='http://www.w3.org/2000/svg'><line x1='20' y1='120' x2='640' y2='120' stroke='#25315a' stroke-width='1.5'/><g stroke='#38e1b0' stroke-width='2.6' fill='none'><path d='M80 120 L80 45'/><path d='M210 120 L210 60'/><path d='M240 120 L240 60'/><path d='M370 120 L370 78'/><path d='M395 120 L395 45'/><path d='M420 120 L420 78'/><path d='M540 120 L540 82'/><path d='M562 120 L562 50'/><path d='M584 120 L584 50'/><path d='M606 120 L606 82'/></g><g stroke='#7aa2ff' stroke-width='1.2'><line x1='210' y1='38' x2='240' y2='38'/><line x1='210' y1='34' x2='210' y2='42'/><line x1='240' y1='34' x2='240' y2='42'/></g><g fill='#9aa6c4' font-size='13' font-family='Arial'><text x='66' y='142'>singlet</text><text x='196' y='142'>doublet</text><text x='366' y='142'>triplet</text><text x='542' y='142'>quartet</text><text x='219' y='30'>J</text></g></svg></div>";
+    var NMR=[
+      {sym:'½', col:G1, title:'Active nuclei', sub:'Spin · abundance · reference',
+       html:"<p>An NMR-active nucleus needs a non-zero spin. Spin-½ nuclei give the sharpest lines; quadrupolar nuclei (spin &gt; ½, e.g. ¹¹B) give broader ones. Low natural abundance or low γ means weaker signals and more scans.</p><table><tr><th>Nucleus</th><th>Spin</th><th>Abundance</th><th>Reference (δ 0)</th><th>δ range (ppm)</th></tr><tr><td>¹H</td><td>½</td><td>99.99%</td><td>SiMe₄ (TMS)</td><td>~ −1 to 15</td></tr><tr><td>¹³C</td><td>½</td><td>1.07%</td><td>SiMe₄ (TMS)</td><td>0 to 220</td></tr><tr><td>¹¹B</td><td>3/2</td><td>80.4%</td><td>BF₃·OEt₂</td><td>−120 to +90</td></tr><tr><td>¹⁹F</td><td>½</td><td>100%</td><td>CFCl₃</td><td>+100 to −300</td></tr><tr><td>³¹P</td><td>½</td><td>100%</td><td>85% H₃PO₄</td><td>−250 to +250</td></tr><tr><td>⁷⁷Se</td><td>½</td><td>7.6%</td><td>Me₂Se</td><td>−1000 to +2500</td></tr><tr><td>¹²⁵Te</td><td>½</td><td>7.07%</td><td>Me₂Te</td><td>−1400 to +3400</td></tr></table><p>¹⁹F and ³¹P are 100% abundant and spin-½, so they are quick and routine; ⁷⁷Se and ¹²⁵Te are dilute and need concentrated samples and long experiments.</p>"},
+      {sym:'δ', col:G2, title:'Chemical shifts', sub:'Typical δ windows',
+       html:"<h4>¹H shift regions (ppm)</h4><table><tr><th>Environment</th><th>δ / ppm</th></tr><tr><td>Alkyl C–H</td><td>0.8–2</td></tr><tr><td>Allylic / α to C=O</td><td>2–3</td></tr><tr><td>C–H on O or N (CH–O, CH–N)</td><td>3–4.5</td></tr><tr><td>Vinylic =C–H</td><td>4.5–6.5</td></tr><tr><td>Aromatic Ar–H</td><td>6.5–8.5</td></tr><tr><td>Aldehyde CHO</td><td>9–10</td></tr><tr><td>Carboxylic acid COOH</td><td>10–13</td></tr></table><h4>¹³C rough guide</h4><p>Aliphatic 0–60; C–O / C–N 40–90; alkene &amp; aromatic 100–150; nitrile/alkyne 70–120; carbonyl 160–220.</p><p>Heavy nuclei (⁷⁷Se, ¹²⁵Te, ³¹P) span thousands of ppm and are very sensitive to oxidation state and substituents — always read them against their own reference.</p>"},
+      {sym:'J', col:G3, title:'Coupling constants (J)', sub:'H–H and X–H, in Hz',
+       html:"<h4>Proton–proton (¹H–¹H)</h4><table><tr><th>Coupling</th><th>J / Hz</th></tr><tr><td>²J geminal (H–C–H)</td><td>0 to −20 (typ. 10–14)</td></tr><tr><td>³J vicinal, free rotation</td><td>6–8</td></tr><tr><td>³J aromatic ortho / meta / para</td><td>6–9 / 1–3 / 0–1</td></tr><tr><td>³J alkene cis / trans</td><td>6–12 / 12–18</td></tr><tr><td>⁴J allylic / W-coupling</td><td>0–3</td></tr></table><h4>Proton to other nuclei (X–H)</h4><table><tr><th>Coupling</th><th>J / Hz</th></tr><tr><td>¹J(¹³C,¹H)</td><td>115–250 (sp³ ~125, sp² ~160, sp ~250)</td></tr><tr><td>¹J(³¹P,¹H) direct P–H</td><td>~180–700 (often &gt;600)</td></tr><tr><td>²J(¹⁹F,¹H) H–C–F / ³J(F,H)</td><td>45–80 / 5–25</td></tr><tr><td>¹J(¹¹B,¹H) terminal / bridging</td><td>100–180 / 30–60</td></tr><tr><td>¹J(⁷⁷Se,¹H) direct Se–H</td><td>~45–65</td></tr><tr><td>ⁿJ(¹²⁵Te,¹H) satellites</td><td>~10–40 (e.g. 37); ¹J(Te,C) ~270</td></tr></table><p>J is the line separation in <b>Hz</b> and is independent of the spectrometer field — always quote couplings in Hz, never in ppm.</p>"},
+      {sym:'n+1', col:G4, title:'Multiplicity & satellites', sub:'Splitting · decoupling',
+       html:"<h4>The n+1 rule</h4><p>A signal coupled to <b>n</b> equivalent spin-½ neighbours splits into <b>n+1</b> lines, with intensities from Pascal's triangle (doublet 1:1, triplet 1:2:1, quartet 1:3:3:1). Coupling to a nucleus of spin I gives 2nI+1 lines.</p>"+splitSVG+"<h4>Satellites</h4><p>Low-abundance NMR-active isotopes (¹³C 1.1%, ²⁹Si, ⁷⁷Se, ¹²⁵Te, ¹¹⁷/¹¹⁹Sn) produce small symmetric <b>satellite</b> peaks flanking the main ¹H signal, separated by their coupling J. They confirm which atom a proton is bonded to.</p><h4>Decoupling</h4><p>Irradiating one nucleus removes its couplings: a ¹H-decoupled ¹³C or ³¹P spectrum collapses to singlets, simplifying assignment. Selective decoupling identifies coupled partners.</p>"},
+      {sym:'ref', col:G5, title:'Internal & external reference', sub:'How to set δ = 0',
+       html:"<h4>Why reference</h4><p>Chemical shift (δ) is quoted relative to a standard set to 0 ppm. That standard can sit <b>in</b> the sample (internal) or be kept <b>apart</b> from it (external).</p><h4>Internal reference</h4><p>The standard is dissolved in the sample itself, so it feels the same field, temperature and bulk susceptibility — the most accurate way.</p><ul><li><b>What to use:</b> a trace of TMS (SiMe₄) for ¹H/¹³C, or simply the residual-solvent peak (CHCl₃ at 7.26 / 77.16 ppm, etc.).</li><li><b>How to prepare:</b> dissolve your compound in ~0.6 mL deuterated solvent and add one drop of dilute TMS (≈0.03–0.1%); the solvent's ²H also gives the field–frequency lock.</li><li><b>Caveat:</b> only works if the standard does not react with or overlap your signals.</li></ul><h4>External reference</h4><p>The standard is physically separated from the sample — sealed in a thin capillary or a coaxial insert placed inside the 5 mm tube.</p><ul><li><b>When to use it:</b> if the standard would react with, contaminate or overlap the sample; for air/moisture-sensitive samples; or for heteronuclei whose standard you would rather not add (³¹P → 85% H₃PO₄, ¹¹B → BF₃·OEt₂, ¹⁹F → CFCl₃, ⁷⁷Se → Me₂Se, ¹²⁵Te → Me₂Te).</li><li><b>How to prepare:</b> fill a sealed melting-point capillary (or a coaxial insert) with the reference solution, flame-seal it, and mount it coaxially in the tube holding the sample.</li><li><b>Caveat:</b> because it sits in a slightly different environment, a small bulk-susceptibility correction gives the most accurate shifts.</li></ul><h4>Modern shortcut</h4><p>Reference ¹H internally to the residual solvent, then calculate heteronuclei from the unified <b>Ξ (frequency-ratio)</b> scale — no separate standard needed.</p>"},
+      {sym:'⏱', col:G3, title:'NMR-tube reactions & kinetics', sub:'Follow a reaction in situ',
+       html:"<h4>What it is</h4><p>Running a reaction inside the NMR tube lets you follow it <b>in situ</b> — watching starting material fall and product rise, and measuring kinetics.</p><h4>Setting it up</h4><ul><li>Use a clean 5 mm tube, or a <b>J. Young</b> (valve) tube for air-sensitive or volatile mixtures prepared in a glovebox with degassed deuterated solvent.</li><li>Make up the reactants separately in the deuterated solvent, then combine in the tube (add one to the other, or keep them apart in a coaxial insert until t = 0).</li><li>Pre-equilibrate the probe to the reaction temperature and shim on a blank; use variable-temperature (VT) control if needed.</li></ul><h4>Taking spectra at intervals</h4><ul><li>Run an <b>arrayed / kinetic</b> experiment: one spectrum every set interval (every 1–10 min for fast reactions; hours or days for slow ones).</li><li>Keep <b>everything constant</b> between spectra — scans, receiver gain, pulse, temperature and reference — so integrals stay comparable; use short acquisitions for good time resolution.</li><li>Add a known amount of an <b>inert internal standard</b> (or use the solvent) to turn integrals into concentrations.</li></ul><h4>Reading the data</h4><p>Plot the integral of a starting-material peak and a product peak against time; the decay/growth curves give conversion and, with a kinetic model, rate constants and order. Watch for transient <b>intermediates</b> that appear then fade.</p>"},
+      {sym:'2D', col:G4, title:'2D NMR', sub:'COSY · HSQC · HMBC · NOESY · ROESY · DOSY',
+       html:"<h4>Why 2D</h4><p>Two-dimensional experiments spread signals over two axes and reveal <b>correlations</b> — which nuclei are bonded or close in space — that a 1D spectrum cannot resolve. Each is read from its cross-peaks.</p><table><tr><th>Experiment</th><th>Correlates</th><th>Tells you</th></tr><tr><td><b>COSY</b></td><td>¹H–¹H through bonds (J)</td><td>which protons are scalar-coupled (2–3 bonds) → spin systems</td></tr><tr><td><b>HSQC</b></td><td>¹H–¹³C, one bond</td><td>which carbon each proton is directly attached to (edited HSQC sorts CH/CH₂/CH₃)</td></tr><tr><td><b>HMBC</b></td><td>¹H–¹³C, 2–3 bonds</td><td>long-range links to quaternary carbons and carbonyls → builds the skeleton</td></tr><tr><td><b>NOESY</b></td><td>¹H–¹H through space (NOE)</td><td>protons close in space (&lt;~5 Å) → stereochemistry &amp; conformation (best for large molecules)</td></tr><tr><td><b>ROESY</b></td><td>¹H–¹H through space (rotating frame)</td><td>like NOESY but for medium-sized molecules (MW ~1000) where NOESY cross-peaks vanish</td></tr><tr><td><b>DOSY</b></td><td>separates by diffusion</td><td>sorts species by size / diffusion coefficient — \"NMR chromatography\" for mixtures and aggregation</td></tr></table><h4>Using them together</h4><p>A full structure determination combines them: COSY and HSQC place the H–H and H–C connectivities, HMBC stitches fragments across quaternary and hetero atoms, and NOESY/ROESY fix the 3-D arrangement. DOSY confirms whether signals belong to one species or a mixture.</p>"}
+    ];
+    var LAB=[
+      {sym:'LN', col:G1, title:'Lab notebook & ELN', sub:'Records others can repeat',
+       html:"<h4>Write it as you do it</h4><p>Record experiments contemporaneously, not from memory. An entry should let someone else repeat the work exactly.</p><h4>Every entry needs</h4><ul><li>Date, a unique experiment code and a short aim.</li><li>A balanced scheme with reagents, equivalents, mmol, mass/volume and molecular weights.</li><li>The exact procedure: order of addition, temperature, time, atmosphere (N₂/Ar, Schlenk/glovebox) and work-up.</li><li>Observations (colour, gas, precipitate) and any deviations.</li><li>Yield (mass and %), appearance and the data collected (NMR, IR, MS, m.p., XRD) with file names.</li></ul><h4>Paper vs electronic</h4><p>Paper notebooks: bound, permanent ink, numbered pages, mistakes struck through (not erased), signed and dated. Electronic notebooks (eLabFTW, Chemotion, LabArchives, OneNote) add search, embedded spectra and backups — link every raw file under the same experiment code. Whatever you use, be consistent and back it up.</p>"},
+      {sym:'DB', col:G2, title:'Data & file management', sub:'Naming · raw data · backup',
+       html:"<h4>Name files consistently</h4><p>Use a scheme like <b>AA-023-1H</b> (initials–experiment number–technique) and keep the same code on the notebook, the sample vial and every spectrum.</p><h4>Keep the raw data</h4><p>Archive the original instrument files (FIDs, .jdx, mass-spec .raw), not just PDFs — you may need to reprocess. Keep a read-only master and back up in at least two places (group server + cloud).</p><h4>Record the conditions</h4><p>Note solvent, field/frequency, temperature, number of scans and reference for every spectrum, so the data is reproducible and citable in the SI.</p>"},
+      {sym:'Nu', col:G3, title:'NMR sample prep', sub:'Amount · solvent · tube',
+       html:"<ul><li><b>Amount:</b> ¹H needs only ~2–10 mg; ¹³C and low-γ nuclei (¹¹B, ⁷⁷Se, ¹²⁵Te) need more, ~15–50 mg or a near-saturated solution, plus many scans.</li><li><b>Solvent:</b> dissolve in ~0.5–0.6 mL of a deuterated solvent (CDCl₃, DMSO-d₆, C₆D₆, CD₂Cl₂…); the ²H provides the lock and the residual peak references the spectrum.</li><li><b>Tube:</b> fill a clean 5 mm tube to ~4–5 cm (≈0.6 mL); the solution must be homogeneous and particle-free — filter through cotton/Celite if cloudy.</li><li><b>Air-sensitive:</b> prepare in a glovebox or by Schlenk line with degassed, dried deuterated solvent in a J. Young tube.</li><li><b>Reference:</b> ¹H/¹³C to TMS or the residual solvent signal; heteronuclei to their standard (³¹P → 85% H₃PO₄, ¹¹B → BF₃·OEt₂, ¹⁹F → CFCl₃, ⁷⁷Se → Me₂Se, ¹²⁵Te → Me₂Te).</li></ul>"},
+      {sym:'IR', col:G4, title:'IR sample prep', sub:'ATR · KBr · mull',
+       html:"<ul><li><b>ATR (most common today):</b> place a little neat solid or liquid on the crystal and press — no prep needed; ideal for quick routine spectra.</li><li><b>KBr pellet:</b> grind ~1–2 mg of sample with ~100–200 mg dry KBr and press a transparent disc (solids).</li><li><b>Nujol mull:</b> grind the solid with mineral oil between salt plates (the oil adds its own bands).</li><li><b>Solution / film:</b> a drop of liquid between NaCl/KBr plates, or a cast film.</li></ul><p>Keep everything dry — water gives broad O–H bands and damages KBr/NaCl optics. Always record a background first.</p>"},
+      {sym:'UV', col:G5, title:'UV-Vis sample prep', sub:'Absorbance 0.1–1 · cuvette',
+       html:"<ul><li>Make a dilute solution so the main band's absorbance is about <b>0.1–1.0</b> (Beer–Lambert, A = ε·c·l); dilute if it is off-scale.</li><li>Use a matched pair of clean <b>quartz cuvettes</b> (ordinary glass/plastic cut off in the UV), 1 cm path length.</li><li>Run a <b>baseline/blank</b> of the pure solvent first, and pick a solvent transparent in your region.</li><li>Typical concentrations are ~10⁻⁴–10⁻⁵ M; knowing ε lets you choose the right dilution.</li></ul>"},
+      {sym:'MS', col:G6, title:'Mass spec sample prep', sub:'Dilute · MS-grade · adduct',
+       html:"<ul><li>MS uses only traces: ~<b>0.1–1 mg</b> dissolved and then heavily diluted (often µg/mL / ppm level for ESI).</li><li>Use MS-grade solvents (MeOH, MeCN, water; a little formic acid or ammonium salt aids ionisation); avoid non-volatile salts and buffers that suppress signal.</li><li>Match the method: <b>ESI</b> for polar/ionic and organometallics, <b>APCI</b> for less polar, <b>EI</b> for small volatile molecules, <b>MALDI</b> for polymers/large species.</li><li>Report the adduct ([M+H]⁺, [M+Na]⁺, [M]⁺, [M–X]…) and, for HRMS, calculated vs found exact mass.</li></ul>"},
+      {sym:'✓', col:G1, title:'Workflow & checklist', sub:'Plan · characterise · habits',
+       html:"<h4>Plan before you start</h4><p>Read the literature, write the aim and a balanced scheme, calculate quantities, and do a risk assessment (hazards, PPE, waste) before touching a flask.</p><h4>Full-characterisation checklist</h4><p>For a new compound aim to report: ¹H and ¹³C NMR (plus relevant heteronuclei — ³¹P, ¹¹B, ¹⁹F, ⁷⁷Se, ¹²⁵Te as appropriate), IR, HRMS, melting point, and single-crystal XRD or elemental analysis for purity. Keep the yield and cross-reference every dataset to the notebook code.</p><h4>Good habits</h4><p>Label every vial, log samples the day you run them, keep air-sensitive material under inert gas, and never delete raw data.</p>"}
+    ];
+    build('nmrFolders',NMR);
+    build('labFolders',LAB);
+  })();
+
+  /* ---- click the photo: research topics emit and fade ---- */
+  (function(){
+    var av=document.querySelector('.avatar'); if(!av) return;
+    var host=av.parentNode;
+    var topics=['σ-Hole chemistry','Metallaboranes','Photoinduced cross-coupling','Small-molecule activation','Mechanochemistry','Tellurium & antimony','B–H activation','Ruthenium borates','Main-group catalysis','Diaryltellanes','Organometallics','Chalcogen bonding'];
+    av.addEventListener('click',function(e){
+      e.stopPropagation();
+      var n=5, used={};
+      for(var i=0;i<n;i++){
+        var idx; do{ idx=Math.floor(Math.random()*topics.length); }while(used[idx]); used[idx]=1;
+        var ang=(i*(360/n) + (Math.random()*40-20)) * Math.PI/180;
+        var dist=115+Math.random()*95;
+        var w=document.createElement('div'); w.className='rword'; w.textContent=topics[idx];
+        w.style.setProperty('--dx',(Math.cos(ang)*dist).toFixed(0)+'px');
+        w.style.setProperty('--dy',(Math.sin(ang)*dist).toFixed(0)+'px');
+        host.appendChild(w);
+        (function(el){ setTimeout(function(){ el.remove(); },1850); })(w);
+      }
+    });
+  })();
+</script>
+</body>
+</html>
