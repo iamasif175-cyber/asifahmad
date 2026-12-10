@@ -499,6 +499,16 @@ h2.sec{font-weight:560;font-variation-settings:"opsz" 96,"WONK" 0,"SOFT" 0}
 .logo2 s{position:absolute;left:4px;top:2px;font-size:9px;line-height:1;text-decoration:none;color:var(--cy);font-family:"Inter Tight",system-ui,sans-serif;font-weight:600}
 .logo2 i{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:17px;transform:none;font-variation-settings:"opsz" 96,"WONK" 0,"SOFT" 0}
 .bname{font-family:var(--disp);font-variation-settings:"opsz" 96,"WONK" 0,"SOFT" 0;font-weight:600;font-size:20px;letter-spacing:-.01em;color:var(--ink)}
+
+/* folder and topic tiles: outlined element tiles, like the logo */
+.ocfolder .sym{position:relative;width:54px;height:54px;flex:0 0 54px;border-radius:6px;background:transparent!important;border:1.5px solid var(--ink);color:var(--ink);box-shadow:none;display:block;transition:border-color .25s}
+.ocfolder .sym .no{position:absolute;left:5px;top:3px;font-family:"Inter Tight",system-ui,sans-serif;font-size:9.5px;font-weight:600;color:var(--cy);line-height:1}
+.ocfolder .sym b{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:var(--disp);font-variation-settings:"opsz" 72,"WONK" 0,"SOFT" 0;font-weight:600;font-size:21px;line-height:1}
+.ocfolder .sym.long b{font-size:14px;bottom:11px}
+.ocfolder:hover .sym{transform:none;border-color:var(--cy)}
+.tile{border-radius:6px;background:transparent;border:1.5px solid var(--ink)}
+.tile .sym{font-family:var(--disp);font-variation-settings:"opsz" 72,"WONK" 0,"SOFT" 0;font-weight:600;color:var(--ink)}
+.tile .nm{color:var(--cy)}
 </style>
 </head>
 <body>
@@ -758,7 +768,7 @@ h2.sec{font-weight:560;font-variation-settings:"opsz" 96,"WONK" 0,"SOFT" 0}
         <div><h3>Metals that "activate" bonds</h3><p>Some transition metals can slip into strong, unreactive bonds (C–H, Si–H) and break them under mild conditions — the first step in turning cheap feedstocks into useful molecules.</p></div>
       </div>
       <div class="card elem">
-        <div class="tile"><span class="sym">⚗︎</span><span class="nm">mech</span></div>
+        <div class="tile"><span class="sym">BM</span><span class="nm">mech</span></div>
         <div><h3>Chemistry without solvent</h3><p>Mechanochemistry runs reactions by grinding solids together in a ball mill. It often skips litres of solvent, making synthesis cleaner and sometimes unlocking products you can't make in solution.</p></div>
       </div>
     </div>
@@ -1048,7 +1058,7 @@ h2.sec{font-weight:560;font-variation-settings:"opsz" 96,"WONK" 0,"SOFT" 0}
     if(!host) return;
     OC.forEach(function(t){
       var card=document.createElement('div'); card.className='ocfolder';
-      var sym=document.createElement('div'); sym.className='sym'; sym.textContent=t.sym; sym.style.background=t.col; sym.style.fontSize=(t.sym.length>2?'13px':'19px');
+      var sym=document.createElement('div'); sym.className='sym'+(t.sym.length>2?' long':''); var no=document.createElement('span'); no.className='no'; no.textContent=OC.indexOf(t)+1; var sy=document.createElement('b'); sy.textContent=t.sym; sym.appendChild(no); sym.appendChild(sy);
       var meta=document.createElement('div'); meta.innerHTML='<div class="t">'+t.title+'</div><div class="s">'+t.sub+'</div>';
       card.appendChild(sym); card.appendChild(meta);
       card.addEventListener('click',function(){ title.textContent=t.title; content.innerHTML=t.html; modal.classList.add('show'); modal.scrollTop=0; document.body.style.overflow='hidden'; });
@@ -1072,7 +1082,7 @@ h2.sec{font-weight:560;font-variation-settings:"opsz" 96,"WONK" 0,"SOFT" 0}
       var host=document.getElementById(hostId); if(!host) return;
       data.forEach(function(t){
         var card=document.createElement('div'); card.className='ocfolder';
-        var sym=document.createElement('div'); sym.className='sym'; sym.textContent=t.sym; sym.style.background=t.col; sym.style.fontSize=(t.sym.length>2?'13px':'19px');
+        var sym=document.createElement('div'); sym.className='sym'+(t.sym.length>2?' long':''); var no=document.createElement('span'); no.className='no'; no.textContent=data.indexOf(t)+1; var sy=document.createElement('b'); sy.textContent=t.sym; sym.appendChild(no); sym.appendChild(sy);
         var meta=document.createElement('div'); meta.innerHTML='<div class="t">'+t.title+'</div><div class="s">'+t.sub+'</div>';
         card.appendChild(sym); card.appendChild(meta);
         card.addEventListener('click',function(){ open(t); });
@@ -1094,7 +1104,7 @@ h2.sec{font-weight:560;font-variation-settings:"opsz" 96,"WONK" 0,"SOFT" 0}
        html:"<h4>The n+1 rule</h4><p>A signal coupled to <b>n</b> equivalent spin-½ neighbours splits into <b>n+1</b> lines, with intensities from Pascal's triangle (doublet 1:1, triplet 1:2:1, quartet 1:3:3:1). Coupling to a nucleus of spin I gives 2nI+1 lines.</p>"+splitSVG+"<h4>Satellites</h4><p>Low-abundance NMR-active isotopes (¹³C 1.1%, ²⁹Si, ⁷⁷Se, ¹²⁵Te, ¹¹⁷/¹¹⁹Sn) produce small symmetric <b>satellite</b> peaks flanking the main ¹H signal, separated by their coupling J. They confirm which atom a proton is bonded to.</p><h4>Decoupling</h4><p>Irradiating one nucleus removes its couplings: a ¹H-decoupled ¹³C or ³¹P spectrum collapses to singlets, simplifying assignment. Selective decoupling identifies coupled partners.</p>"},
       {sym:'ref', col:G5, title:'Internal & external reference', sub:'How to set δ = 0',
        html:"<h4>Why reference</h4><p>Chemical shift (δ) is quoted relative to a standard set to 0 ppm. That standard can sit <b>in</b> the sample (internal) or be kept <b>apart</b> from it (external).</p><h4>Internal reference</h4><p>The standard is dissolved in the sample itself, so it feels the same field, temperature and bulk susceptibility — the most accurate way.</p><ul><li><b>What to use:</b> a trace of TMS (SiMe₄) for ¹H/¹³C, or simply the residual-solvent peak (CHCl₃ at 7.26 / 77.16 ppm, etc.).</li><li><b>How to prepare:</b> dissolve your compound in ~0.6 mL deuterated solvent and add one drop of dilute TMS (≈0.03–0.1%); the solvent's ²H also gives the field–frequency lock.</li><li><b>Caveat:</b> only works if the standard does not react with or overlap your signals.</li></ul><h4>External reference</h4><p>The standard is physically separated from the sample — sealed in a thin capillary or a coaxial insert placed inside the 5 mm tube.</p><ul><li><b>When to use it:</b> if the standard would react with, contaminate or overlap the sample; for air/moisture-sensitive samples; or for heteronuclei whose standard you would rather not add (³¹P → 85% H₃PO₄, ¹¹B → BF₃·OEt₂, ¹⁹F → CFCl₃, ⁷⁷Se → Me₂Se, ¹²⁵Te → Me₂Te).</li><li><b>How to prepare:</b> fill a sealed melting-point capillary (or a coaxial insert) with the reference solution, flame-seal it, and mount it coaxially in the tube holding the sample.</li><li><b>Caveat:</b> because it sits in a slightly different environment, a small bulk-susceptibility correction gives the most accurate shifts.</li></ul><h4>Modern shortcut</h4><p>Reference ¹H internally to the residual solvent, then calculate heteronuclei from the unified <b>Ξ (frequency-ratio)</b> scale — no separate standard needed.</p>"},
-      {sym:'⏱', col:G3, title:'NMR-tube reactions & kinetics', sub:'Follow a reaction in situ',
+      {sym:'k', col:G3, title:'NMR-tube reactions & kinetics', sub:'Follow a reaction in situ',
        html:"<h4>What it is</h4><p>Running a reaction inside the NMR tube lets you follow it <b>in situ</b> — watching starting material fall and product rise, and measuring kinetics.</p><h4>Setting it up</h4><ul><li>Use a clean 5 mm tube, or a <b>J. Young</b> (valve) tube for air-sensitive or volatile mixtures prepared in a glovebox with degassed deuterated solvent.</li><li>Make up the reactants separately in the deuterated solvent, then combine in the tube (add one to the other, or keep them apart in a coaxial insert until t = 0).</li><li>Pre-equilibrate the probe to the reaction temperature and shim on a blank; use variable-temperature (VT) control if needed.</li></ul><h4>Taking spectra at intervals</h4><ul><li>Run an <b>arrayed / kinetic</b> experiment: one spectrum every set interval (every 1–10 min for fast reactions; hours or days for slow ones).</li><li>Keep <b>everything constant</b> between spectra — scans, receiver gain, pulse, temperature and reference — so integrals stay comparable; use short acquisitions for good time resolution.</li><li>Add a known amount of an <b>inert internal standard</b> (or use the solvent) to turn integrals into concentrations.</li></ul><h4>Reading the data</h4><p>Plot the integral of a starting-material peak and a product peak against time; the decay/growth curves give conversion and, with a kinetic model, rate constants and order. Watch for transient <b>intermediates</b> that appear then fade.</p>"},
       {sym:'2D', col:G4, title:'2D NMR', sub:'COSY · HSQC · HMBC · NOESY · ROESY · DOSY',
        html:"<h4>Why 2D</h4><p>Two-dimensional experiments spread signals over two axes and reveal <b>correlations</b> — which nuclei are bonded or close in space — that a 1D spectrum cannot resolve. Each is read from its cross-peaks.</p><table><tr><th>Experiment</th><th>Correlates</th><th>Tells you</th></tr><tr><td><b>COSY</b></td><td>¹H–¹H through bonds (J)</td><td>which protons are scalar-coupled (2–3 bonds) → spin systems</td></tr><tr><td><b>HSQC</b></td><td>¹H–¹³C, one bond</td><td>which carbon each proton is directly attached to (edited HSQC sorts CH/CH₂/CH₃)</td></tr><tr><td><b>HMBC</b></td><td>¹H–¹³C, 2–3 bonds</td><td>long-range links to quaternary carbons and carbonyls → builds the skeleton</td></tr><tr><td><b>NOESY</b></td><td>¹H–¹H through space (NOE)</td><td>protons close in space (&lt;~5 Å) → stereochemistry &amp; conformation (best for large molecules)</td></tr><tr><td><b>ROESY</b></td><td>¹H–¹H through space (rotating frame)</td><td>like NOESY but for medium-sized molecules (MW ~1000) where NOESY cross-peaks vanish</td></tr><tr><td><b>DOSY</b></td><td>separates by diffusion</td><td>sorts species by size / diffusion coefficient — \"NMR chromatography\" for mixtures and aggregation</td></tr></table><h4>Using them together</h4><p>A full structure determination combines them: COSY and HSQC place the H–H and H–C connectivities, HMBC stitches fragments across quaternary and hetero atoms, and NOESY/ROESY fix the 3-D arrangement. DOSY confirms whether signals belong to one species or a mixture.</p>"}
